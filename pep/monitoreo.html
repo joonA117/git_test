@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoreo en Tiempo Real - PetGuardian</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/monitoreo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">PetGuardian</a>
+            </div>
+            <button class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#">Servicios</a></li>
+                    <li><a href="#">Cuidadores</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <div class="user-menu-toggle">
+                    <img src="img/default-user.jpg" alt="Usuario" class="user-avatar-small">
+                    <span>Mi Cuenta</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-dropdown">
+                    <ul>
+                        <li><a href="#"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                        <li><a href="mis-mascotas.html"><i class="fas fa-paw"></i> Mis Mascotas</a></li>
+                        <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> Mis Reservas</a></li>
+                        <li><a href="monitoreo.html" class="active"><i class="fas fa-video"></i> Monitoreo</a></li>
+                        <li><a href="#"><i class="fas fa-comment"></i> Mensajes</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Configuración</a></li>
+                        <li><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="img/default-user.jpg" alt="Usuario" class="user-avatar">
+                <div class="user-info">
+                    <h3>Ana García</h3>
+                    <p>Dueño de mascota</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                    <li><a href="mis-mascotas.html"><i class="fas fa-paw"></i> Mis Mascotas</a></li>
+                    <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> Mis Reservas</a></li>
+                    <li><a href="monitoreo.html" class="active"><i class="fas fa-video"></i> Monitoreo</a></li>
+                    <li><a href="#"><i class="fas fa-comment"></i> Mensajes</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Geolocalización</a></li>
+                    <li><a href="#"><i class="fas fa-credit-card"></i> Pagos</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Configuración</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Monitoreo en Tiempo Real</h1>
+                <p>Mantente conectado con tus mascotas mientras están al cuidado de nuestros profesionales</p>
+            </div>
+
+            <!-- Monitoring Dashboard -->
+            <div class="monitoring-dashboard">
+                <!-- Active Monitoring Section -->
+                <section class="monitoring-section active-monitoring">
+                    <h2>Monitoreo Activo</h2>
+                    <div class="monitoring-cards">
+                        <!-- Active Monitoring Card -->
+                        <div class="monitoring-card active">
+                            <div class="monitoring-header">
+                                <div class="pet-info">
+                                    <img src="img/max.jpg" alt="Max" class="pet-avatar-small">
+                                    <div>
+                                        <h3>Max</h3>
+                                        <p>Paseo - En curso</p>
+                                    </div>
+                                </div>
+                                <div class="live-indicator">
+                                    <span class="pulse"></span>
+                                    EN VIVO
+                                </div>
+                            </div>
+                            <div class="monitoring-body">
+                                <div class="video-container">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <p>Rastreo GPS activo</p>
+                                    </div>
+                                    <div class="map-container" id="live-map"></div>
+                                </div>
+                                <div class="monitoring-info">
+                                    <div class="info-item">
+                                        <i class="fas fa-user"></i>
+                                        <div>
+                                            <h4>Cuidador</h4>
+                                            <p>Carlos Rodríguez</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div>
+                                            <h4>Tiempo Transcurrido</h4>
+                                            <p id="elapsed-time">00:23:45</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <div>
+                                            <h4>Ubicación Actual</h4>
+                                            <p>Parque Central, Zona Norte</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="monitoring-footer">
+                                <button class="btn btn-primary" id="request-photo-btn">
+                                    <i class="fas fa-camera"></i> Solicitar Foto
+                                </button>
+                                <button class="btn btn-outline" id="contact-caregiver-btn">
+                                    <i class="fas fa-comment"></i> Contactar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Updates Section -->
+                <section class="monitoring-section recent-updates">
+                    <h2>Actualizaciones Recientes</h2>
+                    <div class="updates-timeline">
+                        <!-- Timeline Item -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon photo">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-header">
+                                    <h3>Foto de Max</h3>
+                                    <span class="timestamp">Hace 5 minutos</span>
+                                </div>
+                                <div class="timeline-body">
+                                    <p>Carlos ha enviado una foto de Max disfrutando del paseo.</p>
+                                    <div class="update-media">
+                                        <img src="img/dog-park.jpg" alt="Max en el parque" class="update-image">
+                                    </div>
+                                    <div class="caregiver-note">
+                                        <p>"Max está muy contento corriendo por el parque. Ya hemos dado una vuelta completa y ahora estamos descansando un poco en la sombra."</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-footer">
+                                    <button class="btn btn-text">
+                                        <i class="fas fa-heart"></i> Me gusta
+                                    </button>
+                                    <button class="btn btn-text" data-action="reply">
+                                        <i class="fas fa-reply"></i> Responder
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon location">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-header">
+                                    <h3>Actualización de Ubicación</h3>
+                                    <span class="timestamp">Hace 15 minutos</span>
+                                </div>
+                                <div class="timeline-body">
+                                    <p>Carlos y Max han llegado al Parque Central.</p>
+                                    <div class="update-media">
+                                        <div class="map-thumbnail" id="map-thumbnail-1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon status">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-header">
+                                    <h3>Inicio del Servicio</h3>
+                                    <span class="timestamp">Hace 25 minutos</span>
+                                </div>
+                                <div class="timeline-body">
+                                    <p>Carlos ha iniciado el servicio de paseo con Max.</p>
+                                    <div class="caregiver-note">
+                                        <p>"He recogido a Max. Está muy animado y listo para su paseo. Nos dirigimos al Parque Central."</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-footer">
+                                    <button class="btn btn-text">
+                                        <i class="fas fa-heart"></i> Me gusta
+                                    </button>
+                                    <button class="btn btn-text" data-action="reply">
+                                        <i class="fas fa-reply"></i> Responder
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scheduled Monitoring Section -->
+                <section class="monitoring-section scheduled-monitoring">
+                    <h2>Próximos Servicios</h2>
+                    <div class="scheduled-cards">
+                        <!-- Scheduled Card -->
+                        <div class="scheduled-card">
+                            <div class="scheduled-header">
+                                <div class="pet-info">
+                                    <img src="img/luna.jpg" alt="Luna" class="pet-avatar-small">
+                                    <div>
+                                        <h3>Luna</h3>
+                                        <p>Visita a domicilio</p>
+                                    </div>
+                                </div>
+                                <div class="scheduled-date">
+                                    <div class="date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">15</span>
+                                    </div>
+                                    <div class="time">16:00</div>
+                                </div>
+                            </div>
+                            <div class="scheduled-body">
+                                <div class="info-item">
+                                    <i class="fas fa-user"></i>
+                                    <div>
+                                        <h4>Cuidador</h4>
+                                        <p>María López</p>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <h4>Duración</h4>
+                                        <p>60 minutos</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scheduled-footer">
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-edit"></i> Modificar
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-bell"></i> Recordatorio
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Scheduled Card -->
+                        <div class="scheduled-card">
+                            <div class="scheduled-header">
+                                <div class="pet-info">
+                                    <img src="img/rocky.jpg" alt="Rocky" class="pet-avatar-small">
+                                    <div>
+                                        <h3>Rocky</h3>
+                                        <p>Guardería</p>
+                                    </div>
+                                </div>
+                                <div class="scheduled-date">
+                                    <div class="date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">18</span>
+                                    </div>
+                                    <div class="time">09:00</div>
+                                </div>
+                            </div>
+                            <div class="scheduled-body">
+                                <div class="info-item">
+                                    <i class="fas fa-user"></i>
+                                    <div>
+                                        <h4>Cuidador</h4>
+                                        <p>Pedro Sánchez</p>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <h4>Duración</h4>
+                                        <p>Día completo</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scheduled-footer">
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-edit"></i> Modificar
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-bell"></i> Recordatorio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Past Monitoring Section -->
+                <section class="monitoring-section past-monitoring">
+                    <div class="section-header-with-filter">
+                        <h2>Historial de Monitoreo</h2>
+                        <div class="filter-controls">
+                            <select id="pet-filter" class="form-select">
+                                <option value="all">Todas las mascotas</option>
+                                <option value="max">Max</option>
+                                <option value="luna">Luna</option>
+                                <option value="rocky">Rocky</option>
+                            </select>
+                            <select id="service-filter" class="form-select">
+                                <option value="all">Todos los servicios</option>
+                                <option value="walk">Paseo</option>
+                                <option value="daycare">Guardería</option>
+                                <option value="visit">Visita a domicilio</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="past-monitoring-list">
+                        <!-- Past Monitoring Item -->
+                        <div class="past-monitoring-item">
+                            <div class="past-monitoring-header">
+                                <div class="pet-info">
+                                    <img src="img/max.jpg" alt="Max" class="pet-avatar-small">
+                                    <div>
+                                        <h3>Max</h3>
+                                        <p>Paseo</p>
+                                    </div>
+                                </div>
+                                <div class="past-date">
+                                    <i class="fas fa-calendar-alt"></i> 10 Jun, 2023
+                                    <i class="fas fa-clock"></i> 15:30 - 16:30
+                                </div>
+                            </div>
+                            <div class="past-monitoring-body">
+                                <div class="media-summary">
+                                    <div class="media-count">
+                                        <i class="fas fa-camera"></i> 5 fotos
+                                    </div>
+                                    <div class="media-count">
+                                        <i class="fas fa-video"></i> 1 video
+                                    </div>
+                                    <div class="media-count">
+                                        <i class="fas fa-comment"></i> 3 notas
+                                    </div>
+                                </div>
+                                <div class="media-thumbnails">
+                                    <img src="img/dog-park.jpg" alt="Foto 1" class="media-thumbnail">
+                                    <img src="img/dog-playing.jpg" alt="Foto 2" class="media-thumbnail">
+                                    <div class="media-thumbnail video">
+                                        <i class="fas fa-play"></i>
+                                        <img src="img/dog-video-thumbnail.jpg" alt="Video 1">
+                                    </div>
+                                    <div class="more-media">
+                                        <i class="fas fa-plus"></i>
+                                        <span>3 más</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="past-monitoring-footer">
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-eye"></i> Ver Detalles
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-download"></i> Descargar Informe
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Past Monitoring Item -->
+                        <div class="past-monitoring-item">
+                            <div class="past-monitoring-header">
+                                <div class="pet-info">
+                                    <img src="img/luna.jpg" alt="Luna" class="pet-avatar-small">
+                                    <div>
+                                        <h3>Luna</h3>
+                                        <p>Visita a domicilio</p>
+                                    </div>
+                                </div>
+                                <div class="past-date">
+                                    <i class="fas fa-calendar-alt"></i> 8 Jun, 2023
+                                    <i class="fas fa-clock"></i> 10:00 - 11:00
+                                </div>
+                            </div>
+                            <div class="past-monitoring-body">
+                                <div class="media-summary">
+                                    <div class="media-count">
+                                        <i class="fas fa-camera"></i> 3 fotos
+                                    </div>
+                                    <div class="media-count">
+                                        <i class="fas fa-comment"></i> 2 notas
+                                    </div>
+                                </div>
+                                <div class="media-thumbnails">
+                                    <img src="img/cat-home.jpg" alt="Foto 1" class="media-thumbnail">
+                                    <img src="img/cat-playing.jpg" alt="Foto 2" class="media-thumbnail">
+                                    <div class="more-media">
+                                        <i class="fas fa-plus"></i>
+                                        <span>1 más</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="past-monitoring-footer">
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-eye"></i> Ver Detalles
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-download"></i> Descargar Informe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pagination">
+                        <button class="pagination-btn" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Photo Request Modal -->
+    <div class="modal" id="photo-request-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Solicitar Foto</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Envía una solicitud al cuidador para que tome una foto de tu mascota en este momento.</p>
+                <form id="photo-request-form">
+                    <div class="form-group">
+                        <label for="photo-request-message">Mensaje (opcional):</label>
+                        <textarea id="photo-request-message" class="form-control" placeholder="Escribe un mensaje para el cuidador..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de foto:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="photo-type" value="general" checked>
+                                <span>General</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="photo-type" value="activity">
+                                <span>Actividad actual</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="photo-type" value="surroundings">
+                                <span>Entorno</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-text modal-cancel">Cancelar</button>
+                <button class="btn btn-primary" id="send-photo-request-btn">Enviar Solicitud</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="modal" id="chat-modal">
+        <div class="modal-content chat-modal-content">
+            <div class="modal-header">
+                <div class="chat-header-info">
+                    <img src="img/default-caregiver.jpg" alt="Carlos Rodríguez" class="caregiver-avatar-small">
+                    <div>
+                        <h3>Carlos Rodríguez</h3>
+                        <p class="online-status"><span class="status-indicator online"></span> En línea</p>
+                    </div>
+                </div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body chat-body">
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Message from caregiver -->
+                    <div class="chat-message received">
+                        <div class="message-content">
+                            <p>Hola Ana, Max está disfrutando mucho del paseo en el parque.</p>
+                        </div>
+                        <div class="message-time">15:05</div>
+                    </div>
+                    
+                    <!-- Message with image from caregiver -->
+                    <div class="chat-message received">
+                        <div class="message-content">
+                            <p>Aquí tienes una foto de él jugando:</p>
+                            <div class="message-image">
+                                <img src="img/dog-park.jpg" alt="Max en el parque">
+                            </div>
+                        </div>
+                        <div class="message-time">15:06</div>
+                    </div>
+                    
+                    <!-- Message from user -->
+                    <div class="chat-message sent">
+                        <div class="message-content">
+                            <p>¡Qué bien! Se le ve muy contento. ¿Ha bebido agua?</p>
+                        </div>
+                        <div class="message-time">15:08</div>
+                    </div>
+                    
+                    <!-- Message from caregiver -->
+                    <div class="chat-message received">
+                        <div class="message-content">
+                            <p>Sí, acaba de beber agua. No te preocupes, estoy pendiente de que se hidrate bien.</p>
+                        </div>
+                        <div class="message-time">15:10</div>
+                    </div>
+                    
+                    <!-- Message from user -->
+                    <div class="chat-message sent">
+                        <div class="message-content">
+                            <p>Perfecto, muchas gracias por el cuidado. ¿A qué hora crees que terminarán el paseo?</p>
+                        </div>
+                        <div class="message-time">15:12</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer chat-footer">
+                <form id="chat-form" class="chat-form">
+                    <button type="button" class="btn-icon">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="text" id="chat-input" placeholder="Escribe un mensaje..." class="chat-input">
+                    <button type="button" class="btn-icon send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Viewer Modal -->
+    <div class="modal" id="media-viewer-modal">
+        <div class="modal-content media-viewer-content">
+            <button class="modal-close">&times;</button>
+            <div class="media-viewer-body">
+                <div class="media-main">
+                    <img src="img/dog-park.jpg" alt="Imagen ampliada" id="media-main-image">
+                </div>
+                <div class="media-info">
+                    <div class="media-header">
+                        <h3>Foto de Max</h3>
+                        <span class="timestamp">10 Jun, 2023 - 15:35</span>
+                    </div>
+                    <div class="caregiver-info">
+                        <img src="img/default-caregiver.jpg" alt="Carlos Rodríguez" class="caregiver-avatar-small">
+                        <div>
+                            <h4>Carlos Rodríguez</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="media-description">
+                        <p>Max disfrutando de su paseo en el Parque Central. Está muy activo y ha jugado con otros perros.</p>
+                    </div>
+                    <div class="media-location">
+                        <i class="fas fa-map-marker-alt"></i> Parque Central, Zona Norte
+                    </div>
+                    <div class="media-actions">
+                        <button class="btn btn-outline">
+                            <i class="fas fa-download"></i> Descargar
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-share-alt"></i> Compartir
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="media-thumbnails-nav">
+                <button class="nav-arrow prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="thumbnails-container">
+                    <img src="img/dog-park.jpg" alt="Foto 1" class="thumbnail active">
+                    <img src="img/dog-playing.jpg" alt="Foto 2" class="thumbnail">
+                    <div class="thumbnail video">
+                        <i class="fas fa-play"></i>
+                        <img src="img/dog-video-thumbnail.jpg" alt="Video 1">
+                    </div>
+                    <img src="img/dog-resting.jpg" alt="Foto 3" class="thumbnail">
+                    <img src="img/dog-water.jpg" alt="Foto 4" class="thumbnail">
+                </div>
+                <button class="nav-arrow next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>PetGuardian</h2>
+                    <p>Conectando mascotas con cuidadores de confianza</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Servicios</h3>
+                        <ul>
+                            <li><a href="#">Paseos</a></li>
+                            <li><a href="#">Guardería</a></li>
+                            <li><a href="#">Visitas a domicilio</a></li>
+                            <li><a href="#">Alojamiento</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Compañía</h3>
+                        <ul>
+                            <li><a href="#">Sobre nosotros</a></li>
+                            <li><a href="#">Cómo funciona</a></li>
+                            <li><a href="#">Testimonios</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Soporte</h3>
+                        <ul>
+                            <li><a href="#">Contacto</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Términos de servicio</a></li>
+                            <li><a href="#">Política de privacidad</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 PetGuardian. Todos los derechos reservados.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/monitoreo.js"></script>
+</body>
+</html>

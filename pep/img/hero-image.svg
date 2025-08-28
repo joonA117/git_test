@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- Fondo -->
+  <rect width="800" height="600" fill="#f8f9fa" opacity="0.1"/>
+  
+  <!-- Persona -->
+  <g transform="translate(300, 150)">
+    <!-- Cabeza -->
+    <circle cx="0" cy="0" r="50" fill="#FFD3B6"/>
+    
+    <!-- Cabello -->
+    <path d="M-40,-10 Q-30,-60 0,-60 Q30,-60 40,-10" fill="#6D4C41" stroke="none"/>
+    
+    <!-- Cara -->
+    <circle cx="-15" cy="-10" r="5" fill="#333"/> <!-- Ojo izquierdo -->
+    <circle cx="15" cy="-10" r="5" fill="#333"/> <!-- Ojo derecho -->
+    <path d="M0,10 Q10,20 0,25 Q-10,20 0,10" fill="#333"/> <!-- Nariz -->
+    <path d="M-20,30 Q0,40 20,30" fill="none" stroke="#333" stroke-width="2"/> <!-- Sonrisa -->
+    
+    <!-- Cuerpo -->
+    <path d="M0,50 L0,200 M-80,120 L0,80 L80,120" fill="none" stroke="#3F51B5" stroke-width="10"/>
+    
+    <!-- Brazos -->
+    <path d="M0,80 L-60,150" fill="none" stroke="#3F51B5" stroke-width="10"/>
+    <path d="M0,80 L60,150" fill="none" stroke="#3F51B5" stroke-width="10"/>
+    
+    <!-- Manos -->
+    <circle cx="-60" cy="150" r="15" fill="#FFD3B6"/>
+    <circle cx="60" cy="150" r="15" fill="#FFD3B6"/>
+    
+    <!-- Piernas -->
+    <path d="M0,200 L-30,300" fill="none" stroke="#303F9F" stroke-width="10"/>
+    <path d="M0,200 L30,300" fill="none" stroke="#303F9F" stroke-width="10"/>
+    
+    <!-- Pies -->
+    <ellipse cx="-30" cy="310" rx="20" ry="10" fill="#5D4037"/>
+    <ellipse cx="30" cy="310" rx="20" ry="10" fill="#5D4037"/>
+  </g>
+  
+  <!-- Perro -->
+  <g transform="translate(500, 350)">
+    <!-- Cuerpo -->
+    <ellipse cx="0" cy="0" rx="80" ry="50" fill="#BCAAA4"/>
+    
+    <!-- Cabeza -->
+    <circle cx="-70" cy="-30" r="40" fill="#BCAAA4"/>
+    
+    <!-- Orejas -->
+    <path d="M-100,-50 L-120,-80 L-80,-70 Z" fill="#A1887F"/>
+    <path d="M-40,-50 L-20,-80 L-60,-70 Z" fill="#A1887F"/>
+    
+    <!-- Cara -->
+    <circle cx="-85" cy="-30" r="5" fill="#333"/> <!-- Ojo izquierdo -->
+    <circle cx="-55" cy="-30" r="5" fill="#333"/> <!-- Ojo derecho -->
+    <ellipse cx="-70" cy="-15" rx="10" ry="5" fill="#795548"/> <!-- Nariz -->
+    <path d="M-90,-10 Q-70,0 -50,-10" fill="none" stroke="#333" stroke-width="2"/> <!-- Boca -->
+    
+    <!-- Cola -->
+    <path d="M80,0 Q100,-40 120,-20" fill="none" stroke="#BCAAA4" stroke-width="15" stroke-linecap="round"/>
+    
+    <!-- Patas -->
+    <path d="M-40,40 L-50,80" fill="none" stroke="#A1887F" stroke-width="15" stroke-linecap="round"/>
+    <path d="M40,40 L50,80" fill="none" stroke="#A1887F" stroke-width="15" stroke-linecap="round"/>
+    <path d="M-20,40 L-30,80" fill="none" stroke="#A1887F" stroke-width="15" stroke-linecap="round"/>
+    <path d="M20,40 L30,80" fill="none" stroke="#A1887F" stroke-width="15" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Correa -->
+  <path d="M360,150 Q400,200 430,320" fill="none" stroke="#FF5722" stroke-width="5" stroke-dasharray="5,5"/>
+  
+  <!-- Elementos decorativos -->
+  <circle cx="200" cy="100" r="30" fill="#4CAF50" opacity="0.2"/>
+  <circle cx="600" cy="150" r="40" fill="#2196F3" opacity="0.2"/>
+  <circle cx="150" cy="450" r="50" fill="#FFC107" opacity="0.2"/>
+  <circle cx="700" cy="500" r="35" fill="#9C27B0" opacity="0.2"/>
+</svg>

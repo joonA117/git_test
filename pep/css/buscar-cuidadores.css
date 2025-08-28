@@ -1,0 +1,347 @@
+/* Estilos para la página de buscar cuidadores */
+
+/* Contenedor principal de búsqueda */
+.search-container {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Estilos para los filtros */
+.search-filters {
+    flex: 0 0 300px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    height: fit-content;
+}
+
+.search-filters h3 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.8rem;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.date-inputs {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.date-inputs input {
+    flex: 1;
+}
+
+.rating-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.rating-filter input[type="radio"] {
+    display: none;
+}
+
+.rating-filter label {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    background-color: #f5f5f5;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rating-filter input[type="radio"]:checked + label {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-item input[type="checkbox"] {
+    margin-right: 0.5rem;
+}
+
+/* Estilos para los resultados de búsqueda */
+.search-results {
+    flex: 1;
+}
+
+.search-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.search-count {
+    font-size: 1rem;
+    color: #555;
+}
+
+.search-count span {
+    font-weight: 600;
+    color: #333;
+}
+
+.search-sort {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.search-sort label {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.search-sort select {
+    width: auto;
+    padding: 0.5rem 1rem;
+}
+
+/* Estilos para la cuadrícula de cuidadores */
+.caregiver-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Estilos para las tarjetas de cuidadores */
+.caregiver-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.caregiver-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.caregiver-header {
+    position: relative;
+    height: 150px;
+    overflow: hidden;
+}
+
+.caregiver-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.caregiver-badges {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.badge.verified {
+    background-color: #4CAF50;
+}
+
+.badge.featured {
+    background-color: #FFC107;
+}
+
+.badge.vet {
+    background-color: #2196F3;
+}
+
+.caregiver-info {
+    padding: 1.2rem;
+}
+
+.caregiver-info h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.caregiver-rating {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    color: #FFC107;
+}
+
+.caregiver-rating i {
+    font-size: 0.9rem;
+    margin-right: 0.1rem;
+}
+
+.rating-value {
+    margin-left: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.review-count {
+    margin-left: 0.3rem;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.caregiver-location {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.caregiver-specialty {
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.caregiver-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.service-tag {
+    background-color: #f0f0f0;
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.caregiver-price {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.caregiver-price strong {
+    color: #4CAF50;
+    font-size: 1.1rem;
+}
+
+.caregiver-actions {
+    padding: 0 1.2rem 1.2rem;
+    display: flex;
+    gap: 0.8rem;
+}
+
+.caregiver-actions button {
+    flex: 1;
+    padding: 0.6rem 0;
+    font-size: 0.9rem;
+}
+
+/* Estilos para la paginación */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.pagination-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+    border: none;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.pagination-btn.active {
+    background-color: #4CAF50;
+    color: white;
+}
+
+/* Estilos responsivos */
+@media (max-width: 992px) {
+    .search-container {
+        flex-direction: column;
+    }
+    
+    .search-filters {
+        flex: none;
+        width: 100%;
+    }
+    
+    .caregiver-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .caregiver-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .search-sort {
+        width: 100%;
+    }
+    
+    .search-sort select {
+        flex: 1;
+    }
+}

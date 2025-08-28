@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Cuidadores - PetGuardian</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/buscar-cuidadores.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-paw"></i> PetGuardian</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#como-funciona">Cómo Funciona</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-primary">Registrarse</a>
+            </div>
+            <div class="user-menu">
+                <div class="user-menu-toggle">
+                    <img src="img/user-avatar.jpg" alt="Usuario" class="user-avatar">
+                    <span class="user-name">Ana García</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-dropdown">
+                    <ul>
+                        <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                        <li><a href="mis-mascotas.html"><i class="fas fa-paw"></i> Mis Mascotas</a></li>
+                        <li><a href="reservas.html"><i class="fas fa-calendar-check"></i> Mis Reservas</a></li>
+                        <li><a href="monitoreo.html"><i class="fas fa-desktop"></i> Dashboard</a></li>
+                        <li><a href="chat.html"><i class="fas fa-comments"></i> Mensajes</a></li>
+                        <li><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="img/user-avatar.jpg" alt="Usuario" class="user-avatar">
+                <h3>Ana García</h3>
+                <p>Dueño de mascota</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                    <li><a href="mis-mascotas.html"><i class="fas fa-paw"></i> Mis Mascotas</a></li>
+                    <li><a href="reservas.html"><i class="fas fa-calendar-check"></i> Mis Reservas</a></li>
+                    <li class="active"><a href="buscar-cuidadores.html"><i class="fas fa-search"></i> Buscar Cuidadores</a></li>
+                    <li><a href="monitoreo.html"><i class="fas fa-desktop"></i> Dashboard</a></li>
+                    <li><a href="chat.html"><i class="fas fa-comments"></i> Mensajes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Buscar Cuidadores</h1>
+                <p>Encuentra el cuidador perfecto para tu mascota</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-filters">
+                    <h3>Filtros</h3>
+                    <form id="filter-form">
+                        <div class="filter-group">
+                            <label for="service-type">Tipo de servicio</label>
+                            <select id="service-type" class="form-control">
+                                <option value="all">Todos los servicios</option>
+                                <option value="alojamiento">Alojamiento</option>
+                                <option value="paseo">Paseo</option>
+                                <option value="guarderia">Guardería</option>
+                                <option value="visita">Visita a domicilio</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="pet-type">Tipo de mascota</label>
+                            <select id="pet-type" class="form-control">
+                                <option value="all">Todas las mascotas</option>
+                                <option value="perro">Perro</option>
+                                <option value="gato">Gato</option>
+                                <option value="ave">Ave</option>
+                                <option value="roedor">Roedor</option>
+                                <option value="reptil">Reptil</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="location">Ubicación</label>
+                            <input type="text" id="location" class="form-control" placeholder="Introduce tu ubicación">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="date-range">Fechas</label>
+                            <div class="date-inputs">
+                                <input type="date" id="start-date" class="form-control">
+                                <input type="date" id="end-date" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Valoración mínima</label>
+                            <div class="rating-filter">
+                                <input type="radio" name="rating" id="rating-any" value="0" checked>
+                                <label for="rating-any">Cualquiera</label>
+                                
+                                <input type="radio" name="rating" id="rating-3" value="3">
+                                <label for="rating-3">3+ <i class="fas fa-star"></i></label>
+                                
+                                <input type="radio" name="rating" id="rating-4" value="4">
+                                <label for="rating-4">4+ <i class="fas fa-star"></i></label>
+                                
+                                <input type="radio" name="rating" id="rating-5" value="5">
+                                <label for="rating-5">5 <i class="fas fa-star"></i></label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Características adicionales</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="has-garden" name="features" value="garden">
+                                    <label for="has-garden">Con jardín</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="no-other-pets" name="features" value="no-pets">
+                                    <label for="no-other-pets">Sin otras mascotas</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="experience" name="features" value="experience">
+                                    <label for="experience">Con experiencia</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="vet" name="features" value="vet">
+                                    <label for="vet">Veterinario</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">Aplicar filtros</button>
+                        <button type="reset" class="btn btn-outline btn-block">Limpiar filtros</button>
+                    </form>
+                </div>
+                
+                <div class="search-results">
+                    <div class="search-header">
+                        <div class="search-count">Mostrando <span id="result-count">12</span> cuidadores</div>
+                        <div class="search-sort">
+                            <label for="sort-by">Ordenar por:</label>
+                            <select id="sort-by" class="form-control">
+                                <option value="relevance">Relevancia</option>
+                                <option value="rating-desc">Mayor valoración</option>
+                                <option value="price-asc">Precio: menor a mayor</option>
+                                <option value="price-desc">Precio: mayor a menor</option>
+                                <option value="distance">Distancia</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="caregiver-grid">
+                        <!-- Cuidador 1 -->
+                        <div class="caregiver-card">
+                            <div class="caregiver-header">
+                                <img src="img/caregiver-1.jpg" alt="Cuidador" class="caregiver-avatar">
+                                <div class="caregiver-badges">
+                                    <span class="badge verified"><i class="fas fa-check-circle"></i> Verificado</span>
+                                    <span class="badge featured"><i class="fas fa-star"></i> Destacado</span>
+                                </div>
+                            </div>
+                            <div class="caregiver-info">
+                                <h3>Laura Sánchez</h3>
+                                <div class="caregiver-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span class="rating-value">5.0</span>
+                                    <span class="review-count">(32 reseñas)</span>
+                                </div>
+                                <p class="caregiver-location"><i class="fas fa-map-marker-alt"></i> Madrid, 2.5 km</p>
+                                <p class="caregiver-specialty">Especialista en perros y gatos</p>
+                                <div class="caregiver-services">
+                                    <span class="service-tag">Alojamiento</span>
+                                    <span class="service-tag">Paseo</span>
+                                    <span class="service-tag">Guardería</span>
+                                </div>
+                                <p class="caregiver-price">Desde <strong>15€</strong> / hora</p>
+                            </div>
+                            <div class="caregiver-actions">
+                                <button class="btn btn-primary">Reservar</button>
+                                <button class="btn btn-outline">Ver perfil</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Cuidador 2 -->
+                        <div class="caregiver-card">
+                            <div class="caregiver-header">
+                                <img src="img/caregiver-2.jpg" alt="Cuidador" class="caregiver-avatar">
+                                <div class="caregiver-badges">
+                                    <span class="badge verified"><i class="fas fa-check-circle"></i> Verificado</span>
+                                </div>
+                            </div>
+                            <div class="caregiver-info">
+                                <h3>Carlos Martínez</h3>
+                                <div class="caregiver-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span class="rating-value">4.2</span>
+                                    <span class="review-count">(18 reseñas)</span>
+                                </div>
+                                <p class="caregiver-location"><i class="fas fa-map-marker-alt"></i> Madrid, 3.8 km</p>
+                                <p class="caregiver-specialty">Entrenador canino profesional</p>
+                                <div class="caregiver-services">
+                                    <span class="service-tag">Paseo</span>
+                                    <span class="service-tag">Entrenamiento</span>
+                                </div>
+                                <p class="caregiver-price">Desde <strong>20€</strong> / hora</p>
+                            </div>
+                            <div class="caregiver-actions">
+                                <button class="btn btn-primary">Reservar</button>
+                                <button class="btn btn-outline">Ver perfil</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Cuidador 3 -->
+                        <div class="caregiver-card">
+                            <div class="caregiver-header">
+                                <img src="img/caregiver-3.jpg" alt="Cuidador" class="caregiver-avatar">
+                                <div class="caregiver-badges">
+                                    <span class="badge verified"><i class="fas fa-check-circle"></i> Verificado</span>
+                                    <span class="badge vet"><i class="fas fa-medkit"></i> Veterinario</span>
+                                </div>
+                            </div>
+                            <div class="caregiver-info">
+                                <h3>Pedro Gómez</h3>
+                                <div class="caregiver-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span class="rating-value">4.7</span>
+                                    <span class="review-count">(24 reseñas)</span>
+                                </div>
+                                <p class="caregiver-location"><i class="fas fa-map-marker-alt"></i> Madrid, 1.2 km</p>
+                                <p class="caregiver-specialty">Veterinario especializado en pequeños animales</p>
+                                <div class="caregiver-services">
+                                    <span class="service-tag">Alojamiento</span>
+                                    <span class="service-tag">Visita a domicilio</span>
+                                    <span class="service-tag">Cuidados médicos</span>
+                                </div>
+                                <p class="caregiver-price">Desde <strong>25€</strong> / hora</p>
+                            </div>
+                            <div class="caregiver-actions">
+                                <button class="btn btn-primary">Reservar</button>
+                                <button class="btn btn-outline">Ver perfil</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Cuidador 4 -->
+                        <div class="caregiver-card">
+                            <div class="caregiver-header">
+                                <img src="img/caregiver-4.jpg" alt="Cuidador" class="caregiver-avatar">
+                                <div class="caregiver-badges">
+                                    <span class="badge verified"><i class="fas fa-check-circle"></i> Verificado</span>
+                                </div>
+                            </div>
+                            <div class="caregiver-info">
+                                <h3>Lucía Fernández</h3>
+                                <div class="caregiver-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span class="rating-value">4.9</span>
+                                    <span class="review-count">(41 reseñas)</span>
+                                </div>
+                                <p class="caregiver-location"><i class="fas fa-map-marker-alt"></i> Madrid, 4.1 km</p>
+                                <p class="caregiver-specialty">Especialista en gatos y animales exóticos</p>
+                                <div class="caregiver-services">
+                                    <span class="service-tag">Alojamiento</span>
+                                    <span class="service-tag">Visita a domicilio</span>
+                                </div>
+                                <p class="caregiver-price">Desde <strong>18€</strong> / hora</p>
+                            </div>
+                            <div class="caregiver-actions">
+                                <button class="btn btn-primary">Reservar</button>
+                                <button class="btn btn-outline">Ver perfil</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Cuidador 5 -->
+                        <div class="caregiver-card">
+                            <div class="caregiver-header">
+                                <img src="img/caregiver-5.jpg" alt="Cuidador" class="caregiver-avatar">
+                                <div class="caregiver-badges">
+                                    <span class="badge verified"><i class="fas fa-check-circle"></i> Verificado</span>
+                                    <span class="badge featured"><i class="fas fa-star"></i> Destacado</span>
+                                </div>
+                            </div>
+                            <div class="caregiver-info">
+                                <h3>Miguel Torres</h3>
+                                <div class="caregiver-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span class="rating-value">4.6</span>
+                                    <span class="review-count">(29 reseñas)</span>
+                                </div>
+                                <p class="caregiver-location"><i class="fas fa-map-marker-alt"></i> Madrid, 2.8 km</p>
+                                <p class="caregiver-specialty">Entrenador y especialista en comportamiento canino</p>
+                                <div class="caregiver-services">
+                                    <span class="service-tag">Alojamiento</span>
+                                    <span class="service-tag">Paseo</span>
+                                    <span class="service-tag">Entrenamiento</span>
+                                </div>
+                                <p class="caregiver-price">Desde <strong>22€</strong> / hora</p>
+                            </div>
+                            <div class="caregiver-actions">
+                                <button class="btn btn-primary">Reservar</button>
+                                <button class="btn btn-outline">Ver perfil</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Cuidador 6 -->
+                        <div class="caregiver-card">
+                            <div class="caregiver-header">
+                                <img src="img/caregiver-6.jpg" alt="Cuidador" class="caregiver-avatar">
+                                <div class="caregiver-badges">
+                                    <span class="badge verified"><i class="fas fa-check-circle"></i> Verificado</span>
+                                </div>
+                            </div>
+                            <div class="caregiver-info">
+                                <h3>Ana Rodríguez</h3>
+                                <div class="caregiver-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span class="rating-value">4.1</span>
+                                    <span class="review-count">(15 reseñas)</span>
+                                </div>
+                                <p class="caregiver-location"><i class="fas fa-map-marker-alt"></i> Madrid, 5.3 km</p>
+                                <p class="caregiver-specialty">Cuidadora con amplia experiencia en perros pequeños</p>
+                                <div class="caregiver-services">
+                                    <span class="service-tag">Guardería</span>
+                                    <span class="service-tag">Visita a domicilio</span>
+                                </div>
+                                <p class="caregiver-price">Desde <strong>16€</strong> / hora</p>
+                            </div>
+                            <div class="caregiver-actions">
+                                <button class="btn btn-primary">Reservar</button>
+                                <button class="btn btn-outline">Ver perfil</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">4</button>
+                        <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2><i class="fas fa-paw"></i> PetGuardian</h2>
+                    <p>Conectando dueños de mascotas con cuidadores calificados</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h3>Enlaces rápidos</h3>
+                        <ul>
+                            <li><a href="#">Inicio</a></li>
+                            <li><a href="#">Servicios</a></li>
+                            <li><a href="#">Cómo funciona</a></li>
+                            <li><a href="#">Testimonios</a></li>
+                            <li><a href="#">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Servicios</h3>
+                        <ul>
+                            <li><a href="#">Alojamiento</a></li>
+                            <li><a href="#">Paseo de perros</a></li>
+                            <li><a href="#">Guardería</a></li>
+                            <li><a href="#">Visitas a domicilio</a></li>
+                            <li><a href="#">Entrenamiento</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="#">Términos y condiciones</a></li>
+                            <li><a href="#">Política de privacidad</a></li>
+                            <li><a href="#">Política de cookies</a></li>
+                            <li><a href="#">Aviso legal</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <h3>Síguenos</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-envelope"></i> info@petguardian.com</p>
+                        <p><i class="fas fa-phone"></i> +34 912 345 678</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 PetGuardian. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/buscar-cuidadores.js"></script>
+</body>
+</html>

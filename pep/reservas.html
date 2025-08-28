@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - PetGuardian</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/reservas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-paw"></i> PetGuardian</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#como-funciona">Cómo Funciona</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-primary">Registrarse</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+<br><br><br>
+
+    <!-- Main Content -->
+    <main class="dashboard-container">
+        <!-- incio desde mis reservas -->
+        <div class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Mis Reservas</h1><br>
+                <div class="dashboard-actions">
+                    <button id="new-reservation-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Nueva Reserva</button>
+                </div>
+            </div>
+
+            <!-- Reservation Tabs -->
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="upcoming">Próximas</button>
+                    <button class="tab-btn" data-tab="pending">Pendientes</button>
+                    <button class="tab-btn" data-tab="completed">Completadas</button>
+                    <button class="tab-btn" data-tab="canceled">Canceladas</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content active" id="upcoming">
+                    <div class="reservation-filters">
+                        <div class="filter-group">
+                            <label for="filter-pet">Mascota:</label>
+                            <select id="filter-pet">
+                                <option value="all">Todas</option>
+                                <option value="max">Max</option>
+                                <option value="luna">Luna</option>
+                                <option value="rocky">Rocky</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-service">Servicio:</label>
+                            <select id="filter-service">
+                                <option value="all">Todos</option>
+                                <option value="walk">Paseo</option>
+                                <option value="daycare">Guardería</option>
+                                <option value="visit">Visita a domicilio</option>
+                                <option value="boarding">Alojamiento</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-date">Fecha:</label>
+                            <input type="date" id="filter-date">
+                        </div>
+                        <button class="btn btn-outline btn-sm">Filtrar</button>
+                        <button class="btn btn-text btn-sm">Limpiar</button>
+                    </div>
+
+                    <div class="reservations-list">
+                        <!-- Reservation Card 1 -->
+                        <div class="reservation-card">
+                            <div class="reservation-header">
+                                <div class="reservation-date">
+                                    <div class="date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">15</span>
+                                    </div>
+                                    <div class="time">10:00 - 12:00</div>
+                                </div>
+                                <div class="reservation-status confirmed">
+                                    <i class="fas fa-check-circle"></i> Confirmada
+                                </div>
+                            </div>
+                            <div class="reservation-body">
+                                <div class="reservation-info">
+                                    <div class="pet-info">
+                                        <img src="img/dog1.jpg" alt="Max" class="pet-avatar-small">
+                                        <div>
+                                            <h4>Max</h4>
+                                            <p>Paseo</p>
+                                        </div>
+                                    </div>
+                                    <div class="caregiver-info">
+                                        <img src="img/caregiver1.jpg" alt="Ana Martínez" class="caregiver-avatar-small">
+                                        <div>
+                                            <h4>Ana Martínez</h4>
+                                            <div class="rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                                <span>4.5</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="reservation-details">
+                                    <p><i class="fas fa-map-marker-alt"></i> Parque Central</p>
+                                    <p><i class="fas fa-info-circle"></i> Paseo de 2 horas con juegos</p>
+                                    <p><i class="fas fa-euro-sign"></i> 25.00</p>
+                                </div>
+                            </div>
+                            <div class="reservation-footer">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Modificar</button>
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-comment"></i> Contactar</button>
+                                <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancelar</button>
+                            </div>
+                        </div>
+
+                        <!-- Reservation Card 2 -->
+                        <div class="reservation-card">
+                            <div class="reservation-header">
+                                <div class="reservation-date">
+                                    <div class="date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">18</span>
+                                    </div>
+                                    <div class="time">09:00 - 17:00</div>
+                                </div>
+                                <div class="reservation-status confirmed">
+                                    <i class="fas fa-check-circle"></i> Confirmada
+                                </div>
+                            </div>
+                            <div class="reservation-body">
+                                <div class="reservation-info">
+                                    <div class="pet-info">
+                                        <img src="img/cat1.jpg" alt="Luna" class="pet-avatar-small">
+                                        <div>
+                                            <h4>Luna</h4>
+                                            <p>Guardería</p>
+                                        </div>
+                                    </div>
+                                    <div class="caregiver-info">
+                                        <img src="img/caregiver2.jpg" alt="Pedro Gómez" class="caregiver-avatar-small">
+                                        <div>
+                                            <h4>Pedro Gómez</h4>
+                                            <div class="rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <span>5.0</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="reservation-details">
+                                    <p><i class="fas fa-map-marker-alt"></i> Guardería Felina</p>
+                                    <p><i class="fas fa-info-circle"></i> Día completo con alimentación incluida</p>
+                                    <p><i class="fas fa-euro-sign"></i> 35.00</p>
+                                </div>
+                            </div>
+                            <div class="reservation-footer">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Modificar</button>
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-comment"></i> Contactar</button>
+                                <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Reservations Tab -->
+                <div class="tab-content" id="pending">
+                    <div class="reservation-filters">
+                        <!-- Filters similar to above -->
+                    </div>
+
+                    <div class="reservations-list">
+                        <!-- Pending Reservation Card -->
+                        <div class="reservation-card">
+                            <div class="reservation-header">
+                                <div class="reservation-date">
+                                    <div class="date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">20</span>
+                                    </div>
+                                    <div class="time">14:00 - 16:00</div>
+                                </div>
+                                <div class="reservation-status pending">
+                                    <i class="fas fa-clock"></i> Pendiente
+                                </div>
+                            </div>
+                            <div class="reservation-body">
+                                <div class="reservation-info">
+                                    <div class="pet-info">
+                                        <img src="img/dog2.jpg" alt="Rocky" class="pet-avatar-small">
+                                        <div>
+                                            <h4>Rocky</h4>
+                                            <p>Visita a domicilio</p>
+                                        </div>
+                                    </div>
+                                    <div class="caregiver-info">
+                                        <img src="img/caregiver3.jpg" alt="Laura Sánchez" class="caregiver-avatar-small">
+                                        <div>
+                                            <h4>Laura Sánchez</h4>
+                                            <div class="rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                                <span>4.0</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="reservation-details">
+                                    <p><i class="fas fa-map-marker-alt"></i> Tu domicilio</p>
+                                    <p><i class="fas fa-info-circle"></i> Alimentación y paseo corto</p>
+                                    <p><i class="fas fa-euro-sign"></i> 20.00</p>
+                                </div>
+                            </div>
+                            <div class="reservation-footer">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Modificar</button>
+                                <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completed Reservations Tab -->
+                <div class="tab-content" id="completed">
+                    <div class="reservation-filters">
+                        <!-- Filters similar to above -->
+                    </div>
+
+                    <div class="reservations-list">
+                        <!-- Completed Reservation Card -->
+                        <div class="reservation-card">
+                            <div class="reservation-header">
+                                <div class="reservation-date">
+                                    <div class="date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">10</span>
+                                    </div>
+                                    <div class="time">15:00 - 17:00</div>
+                                </div>
+                                <div class="reservation-status completed">
+                                    <i class="fas fa-check-double"></i> Completada
+                                </div>
+                            </div>
+                            <div class="reservation-body">
+                                <div class="reservation-info">
+                                    <div class="pet-info">
+                                        <img src="img/dog1.jpg" alt="Max" class="pet-avatar-small">
+                                        <div>
+                                            <h4>Max</h4>
+                                            <p>Paseo</p>
+                                        </div>
+                                    </div>
+                                    <div class="caregiver-info">
+                                        <img src="img/caregiver1.jpg" alt="Ana Martínez" class="caregiver-avatar-small">
+                                        <div>
+                                            <h4>Ana Martínez</h4>
+                                            <div class="rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                                <span>4.5</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="reservation-details">
+                                    <p><i class="fas fa-map-marker-alt"></i> Parque Central</p>
+                                    <p><i class="fas fa-info-circle"></i> Paseo de 2 horas con juegos</p>
+                                    <p><i class="fas fa-euro-sign"></i> 25.00</p>
+                                </div>
+                                <div class="reservation-photos">
+                                    <h4>Fotos del servicio</h4>
+                                    <div class="photo-gallery-small">
+                                        <div class="gallery-item">
+                                            <img src="img/pet-walk1.jpg" alt="Foto del paseo">
+                                        </div>
+                                        <div class="gallery-item">
+                                            <img src="img/pet-walk2.jpg" alt="Foto del paseo">
+                                        </div>
+                                        <div class="gallery-item">
+                                            <img src="img/pet-walk3.jpg" alt="Foto del paseo">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="reservation-footer">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> Ver Detalles</button>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-star"></i> Valorar</button>
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-redo"></i> Repetir</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canceled Reservations Tab -->
+                <div class="tab-content" id="canceled">
+                    <div class="reservation-filters">
+                        <!-- Filters similar to above -->
+                    </div>
+
+                    <div class="reservations-list">
+                        <!-- Canceled Reservation Card -->
+                        <div class="reservation-card canceled">
+                            <div class="reservation-header">
+                                <div class="reservation-date">
+                                    <div class="date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">5</span>
+                                    </div>
+                                    <div class="time">11:00 - 13:00</div>
+                                </div>
+                                <div class="reservation-status canceled">
+                                    <i class="fas fa-ban"></i> Cancelada
+                                </div>
+                            </div>
+                            <div class="reservation-body">
+                                <div class="reservation-info">
+                                    <div class="pet-info">
+                                        <img src="img/cat1.jpg" alt="Luna" class="pet-avatar-small">
+                                        <div>
+                                            <h4>Luna</h4>
+                                            <p>Visita a domicilio</p>
+                                        </div>
+                                    </div>
+                                    <div class="caregiver-info">
+                                        <img src="img/caregiver2.jpg" alt="Pedro Gómez" class="caregiver-avatar-small">
+                                        <div>
+                                            <h4>Pedro Gómez</h4>
+                                            <div class="rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <span>5.0</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="reservation-details">
+                                    <p><i class="fas fa-map-marker-alt"></i> Tu domicilio</p>
+                                    <p><i class="fas fa-info-circle"></i> Alimentación y limpieza de arenero</p>
+                                    <p><i class="fas fa-euro-sign"></i> 15.00</p>
+                                </div>
+                                <div class="cancellation-reason">
+                                    <p><strong>Motivo de cancelación:</strong> Cambio de planes</p>
+                                </div>
+                            </div>
+                            <div class="reservation-footer">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-redo"></i> Reprogramar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- New Reservation Modal -->
+    <div id="new-reservation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nueva Reserva</h3>
+                <button class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="new-reservation-form">
+                    <div class="form-group">
+                        <label for="reservation-pet">Mascota</label>
+                        <select id="reservation-pet" required>
+                            <option value="" disabled selected>Selecciona una mascota</option>
+                            <option value="max">Max</option>
+                            <option value="luna">Luna</option>
+                            <option value="rocky">Rocky</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reservation-service">Tipo de Servicio</label>
+                        <select id="reservation-service" required>
+                            <option value="" disabled selected>Selecciona un servicio</option>
+                            <option value="walk">Paseo</option>
+                            <option value="daycare">Guardería</option>
+                            <option value="visit">Visita a domicilio</option>
+                            <option value="boarding">Alojamiento</option>
+                            <option value="training">Entrenamiento</option>
+                            <option value="grooming">Peluquería</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reservation-date">Fecha</label>
+                            <input type="date" id="reservation-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reservation-time">Hora</label>
+                            <input type="time" id="reservation-time" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reservation-duration">Duración</label>
+                        <select id="reservation-duration" required>
+                            <option value="" disabled selected>Selecciona la duración</option>
+                            <option value="30">30 minutos</option>
+                            <option value="60">1 hora</option>
+                            <option value="90">1 hora y 30 minutos</option>
+                            <option value="120">2 horas</option>
+                            <option value="180">3 horas</option>
+                            <option value="240">4 horas</option>
+                            <option value="day">Día completo (8 horas)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reservation-location">Ubicación</label>
+                        <input type="text" id="reservation-location" placeholder="Dirección o lugar de encuentro" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reservation-caregiver">Cuidador</label>
+                        <select id="reservation-caregiver">
+                            <option value="" disabled selected>Selecciona un cuidador (opcional)</option>
+                            <option value="any">Cualquier cuidador disponible</option>
+                            <option value="ana">Ana Martínez</option>
+                            <option value="pedro">Pedro Gómez</option>
+                            <option value="laura">Laura Sánchez</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reservation-notes">Instrucciones especiales</label>
+                        <textarea id="reservation-notes" rows="3" placeholder="Añade cualquier instrucción o información importante para el cuidador"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Servicios adicionales</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="additional-service" value="food">
+                                <span class="checkmark"></span>
+                                Alimentación (+5€)
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="additional-service" value="photos">
+                                <span class="checkmark"></span>
+                                Fotos y actualizaciones (+3€)
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="additional-service" value="training">
+                                <span class="checkmark"></span>
+                                Entrenamiento básico (+10€)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="price-summary">
+                        <h4>Resumen de precios</h4>
+                        <div class="price-item">
+                            <span>Servicio base:</span>
+                            <span>25.00€</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Servicios adicionales:</span>
+                            <span>0.00€</span>
+                        </div>
+                        <div class="price-item total">
+                            <span>Total:</span>
+                            <span>25.00€</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline modal-cancel">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rating Modal -->
+    <div id="rating-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Valorar Servicio</h3>
+                <button class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="rating-form">
+                    <div class="caregiver-info-large">
+                        <img src="img/caregiver1.jpg" alt="Ana Martínez" class="caregiver-avatar-medium">
+                        <div>
+                            <h4>Ana Martínez</h4>
+                            <p>Paseo con Max - 10 de Junio, 2023</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>¿Cómo valorarías el servicio?</label>
+                        <div class="star-rating">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rating-comment">Comentario (opcional)</label>
+                        <textarea id="rating-comment" rows="3" placeholder="Comparte tu experiencia con este cuidador"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>¿Qué destacarías del servicio?</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="highlight" value="punctuality">
+                                <span class="checkmark"></span>
+                                Puntualidad
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="highlight" value="communication">
+                                <span class="checkmark"></span>
+                                Comunicación
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="highlight" value="care">
+                                <span class="checkmark"></span>
+                                Cuidado de la mascota
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="highlight" value="professionalism">
+                                <span class="checkmark"></span>
+                                Profesionalidad
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>¿Recomendarías a este cuidador?</label>
+                        <div class="radio-group">
+                            <label class="radio-container">
+                                <input type="radio" name="recommend" value="yes" checked>
+                                <span class="radio-mark"></span>
+                                Sí
+                            </label>
+                            <label class="radio-container">
+                                <input type="radio" name="recommend" value="no">
+                                <span class="radio-mark"></span>
+                                No
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline modal-cancel">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Enviar Valoración</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>PetGuardian</h2>
+                    <p>Conectando mascotas con cuidadores de confianza</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Compañía</h3>
+                        <ul>
+                            <li><a href="#">Sobre Nosotros</a></li>
+                            <li><a href="#">Cómo Funciona</a></li>
+                            <li><a href="#">Testimonios</a></li>
+                            <li><a href="#">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Servicios</h3>
+                        <ul>
+                            <li><a href="#">Paseos</a></li>
+                            <li><a href="#">Guardería</a></li>
+                            <li><a href="#">Visitas a Domicilio</a></li>
+                            <li><a href="#">Alojamiento</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Soporte</h3>
+                        <ul>
+                            <li><a href="#">Ayuda</a></li>
+                            <li><a href="#">Términos de Servicio</a></li>
+                            <li><a href="#">Política de Privacidad</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 PetGuardian. Todos los derechos reservados.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/reservas.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - PetGuardian</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1><i class="fas fa-paw"></i> PetGuardian</h1>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="mis-mascotas.html">Mis Mascotas</a></li>
+                    <li><a href="reservas.html">Reservas</a></li>
+                    <li><a href="monitoreo.html">Monitoreo</a></li>
+                    <li><a href="chat.html">Chat</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <div class="user-menu-toggle">
+                    <img src="img/user-1.jpg" alt="Usuario" class="user-avatar">
+                    <span>Mi Cuenta</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-dropdown">
+                    <ul>
+                        <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                        <li><a href="mis-mascotas.html"><i class="fas fa-paw"></i> Mis Mascotas</a></li>
+                        <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> Mis Reservas</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Configuración</a></li>
+                        <li><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-cover">
+                    <div class="edit-cover">
+                        <i class="fas fa-camera"></i>
+                        <span>Cambiar portada</span>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <img src="img/user-1.jpg" alt="Usuario">
+                        <div class="edit-avatar">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <h1>Ana García</h1>
+                        <p class="profile-location"><i class="fas fa-map-marker-alt"></i> Madrid, España</p>
+                        <p class="profile-member"><i class="fas fa-calendar-alt"></i> Miembro desde Junio 2023</p>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary"><i class="fas fa-edit"></i> Editar Perfil</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-sidebar">
+                    <div class="profile-card">
+                        <h3>Información Personal</h3>
+                        <ul class="profile-info-list">
+                            <li>
+                                <span class="info-label"><i class="fas fa-envelope"></i> Email:</span>
+                                <span class="info-value" id="profile-email">ana.garcia@email.com</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><i class="fas fa-phone"></i> Teléfono:</span>
+                                <span class="info-value" id="profile-phone">+34 612 345 678</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><i class="fas fa-home"></i> Dirección:</span>
+                                <span class="info-value" id="profile-address">Calle Principal 123, Madrid</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><i class="fas fa-birthday-cake"></i> Fecha de nacimiento:</span>
+                                <span class="info-value" id="profile-birthday">15/04/1990</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><i class="fas fa-id-card"></i> DNI/NIE:</span>
+                                <span class="info-value" id="profile-dni">12345678A</span>
+                            </li>
+                        </ul>
+                        <button class="btn btn-sm btn-outline edit-info-btn"><i class="fas fa-edit"></i> Editar información</button>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3>Mis Mascotas</h3>
+                        <div class="profile-pets">
+                            <div class="pet-item">
+                                <img src="img/pet-1.jpg" alt="Mascota">
+                                <span>Max</span>
+                            </div>
+                            <div class="pet-item">
+                                <img src="img/pet-2.jpg" alt="Mascota">
+                                <span>Luna</span>
+                            </div>
+                            <a href="mis-mascotas.html" class="btn btn-outline btn-sm">Ver todas</a>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3>Estadísticas</h3>
+                        <ul class="profile-stats">
+                            <li>
+                                <span class="stat-value" id="stat-reservas">12</span>
+                                <span class="stat-label">Reservas</span>
+                            </li>
+                            <li>
+                                <span class="stat-value" id="stat-cuidadores">8</span>
+                                <span class="stat-label">Cuidadores</span>
+                            </li>
+                            <li>
+                                <span class="stat-value" id="stat-valoracion">4.8</span>
+                                <span class="stat-label">Valoración</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <h3>Preferencias</h3>
+                        <ul class="profile-preferences">
+                            <li>
+                                <span class="pref-label">Notificaciones por email</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="email-notifications" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </li>
+                            <li>
+                                <span class="pref-label">Notificaciones push</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="push-notifications" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </li>
+                            <li>
+                                <span class="pref-label">Perfil público</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="public-profile">
+                                    <span class="slider round"></span>
+                                </label>
+                            </li>
+                        </ul>
+                        <button class="btn btn-sm btn-outline save-preferences-btn"><i class="fas fa-save"></i> Guardar preferencias</button>
+                    </div>
+                </div>
+
+                    <div class="tab-content active" id="activity">
+                        <div class="activity-feed">
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fas fa-calendar-check"></i></div>
+                                <div class="activity-content">
+                                    <p><strong>Reserva completada</strong> con Carlos Martínez</p>
+                                    <p class="activity-details">Paseo de 1 hora con Max</p>
+                                    <p class="activity-time">Hace 2 días</p>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fas fa-star"></i></div>
+                                <div class="activity-content">
+                                    <p><strong>Nueva valoración</strong> de Laura Sánchez</p>
+                                    <div class="activity-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <p class="activity-details">"Excelente servicio, muy recomendable"</p>
+                                    <p class="activity-time">Hace 1 semana</p>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fas fa-paw"></i></div>
+                                <div class="activity-content">
+                                    <p><strong>Nueva mascota añadida</strong></p>
+                                    <p class="activity-details">Has añadido a Luna a tu perfil</p>
+                                    <p class="activity-time">Hace 2 semanas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="reservations">
+                        <div class="reservation-list">
+                            <div class="reservation-item">
+                                <div class="reservation-header">
+                                    <div class="reservation-date">
+                                        <span class="day">15</span>
+                                        <span class="month">JUN</span>
+                                    </div>
+                                    <div class="reservation-info">
+                                        <h4>Paseo con Max</h4>
+                                        <p>Con Carlos Martínez</p>
+                                    </div>
+                                    <div class="reservation-status pending">
+                                        <span>Pendiente</span>
+                                    </div>
+                                </div>
+                                <div class="reservation-details">
+                                    <p><i class="fas fa-clock"></i> 16:00 - 17:00</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Parque Central</p>
+                                    <div class="reservation-actions">
+                                        <button class="btn btn-sm btn-outline">Detalles</button>
+                                        <button class="btn btn-sm btn-primary">Contactar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="reservation-item">
+                                <div class="reservation-header">
+                                    <div class="reservation-date">
+                                        <span class="day">20</span>
+                                        <span class="month">JUN</span>
+                                    </div>
+                                    <div class="reservation-info">
+                                        <h4>Alojamiento para Luna</h4>
+                                        <p>Con María López</p>
+                                    </div>
+                                    <div class="reservation-status confirmed">
+                                        <span>Confirmada</span>
+                                    </div>
+                                </div>
+                                <div class="reservation-details">
+                                    <p><i class="fas fa-calendar-alt"></i> 20 Jun - 25 Jun</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Casa del cuidador</p>
+                                    <div class="reservation-actions">
+                                        <button class="btn btn-sm btn-outline">Detalles</button>
+                                        <button class="btn btn-sm btn-primary">Contactar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="reviews">
+                        <div class="reviews-list">
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <img src="img/caregiver-1.jpg" alt="Cuidador" class="review-avatar">
+                                    <div class="review-info">
+                                        <h4>Laura Sánchez</h4>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <p class="review-date">10 de Junio, 2023</p>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <p>Excelente servicio, muy recomendable. Ana es muy responsable con las mascotas y siempre está atenta a sus necesidades.</p>
+                                </div>
+                            </div>
+
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <img src="img/caregiver-2.jpg" alt="Cuidador" class="review-avatar">
+                                    <div class="review-info">
+                                        <h4>Carlos Martínez</h4>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <p class="review-date">5 de Junio, 2023</p>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <p>Muy buena experiencia. Max es un perro muy bien educado y fue un placer cuidarlo. Ana es muy organizada y proporciona todas las instrucciones necesarias.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="favorites">
+                        <div class="favorites-grid">
+                            <div class="favorite-card">
+                                <img src="img/caregiver-3.jpg" alt="Cuidador" class="favorite-avatar">
+                                <h4>Pedro Gómez</h4>
+                                <div class="favorite-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.9</span>
+                                </div>
+                                <p class="favorite-specialty">Especialista en perros</p>
+                                <button class="btn btn-sm btn-outline">Ver perfil</button>
+                            </div>
+
+                            <div class="favorite-card">
+                                <img src="img/caregiver-4.jpg" alt="Cuidador" class="favorite-avatar">
+                                <h4>Lucía Fernández</h4>
+                                <div class="favorite-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.7</span>
+                                </div>
+                                <p class="favorite-specialty">Veterinaria</p>
+                                <button class="btn btn-sm btn-outline">Ver perfil</button>
+                            </div>
+
+                            <div class="favorite-card">
+                                <img src="img/caregiver-5.jpg" alt="Cuidador" class="favorite-avatar">
+                                <h4>Miguel Torres</h4>
+                                <div class="favorite-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.8</span>
+                                </div>
+                                <p class="favorite-specialty">Entrenador canino</p>
+                                <button class="btn btn-sm btn-outline">Ver perfil</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                   
+                             
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="settings">
+                        
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <h2><i class="fas fa-paw"></i> PetGuardian</h2>
+                    </div>
+                    <p>Conectando dueños de mascotas con cuidadores calificados para brindar el mejor cuidado posible.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="mis-mascotas.html">Mis Mascotas</a></li>
+                        <li><a href="reservas.html">Reservas</a></li>
+                        <li><a href="monitoreo.html">Monitoreo</a></li>
+                        <li><a href="chat.html">Chat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="#">Paseos</a></li>
+                        <li><a href="#">Guardería</a></li>
+                        <li><a href="#">Visitas a domicilio</a></li>
+                        <li><a href="#">Veterinarios</a></li>
+                        <li><a href="#">Tienda virtual</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                      <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Calle 72c #47a 03 sur </li>
+                        <li><i class="fas fa-phone"></i> +57 3204359467</li>
+                        <li><i class="fas fa-envelope"></i> info@petguardian.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 PetGuardian. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/perfil.js"></script>
+</body>
+</html>

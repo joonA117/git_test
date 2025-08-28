@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Fondo circular -->
+  <circle cx="100" cy="100" r="100" fill="#E0E0E0"/>
+  
+  <!-- Cabeza -->
+  <circle cx="100" cy="85" r="50" fill="#FFF9C4"/>
+  
+  <!-- Cabello -->
+  <path d="M60,70 Q80,20 100,20 Q120,20 140,70" fill="#212121"/>
+  <path d="M60,70 Q80,90 100,90 Q120,90 140,70" fill="#212121"/>
+  
+  <!-- Barba -->
+  <path d="M70,100 Q100,130 130,100 L130,120 Q100,150 70,120 Z" fill="#212121"/>
+  
+  <!-- Ojos -->
+  <ellipse cx="80" cy="75" rx="8" ry="5" fill="#333"/>
+  <ellipse cx="120" cy="75" rx="8" ry="5" fill="#333"/>
+  
+  <!-- Cejas -->
+  <path d="M70,60 Q80,55 90,60" fill="none" stroke="#333" stroke-width="2"/>
+  <path d="M110,60 Q120,55 130,60" fill="none" stroke="#333" stroke-width="2"/>
+  
+  <!-- Nariz -->
+  <path d="M100,80 L95,95 L105,95 Z" fill="#FFF59D"/>
+  
+  <!-- Boca -->
+  <path d="M90,105 Q100,110 110,105" fill="none" stroke="#333" stroke-width="2"/>
+  
+  <!-- Cuello -->
+  <rect x="90" y="130" width="20" height="20" fill="#FFF9C4"/>
+  
+  <!-- Cuerpo -->
+  <path d="M60,150 L140,150 L150,200 L50,200 Z" fill="#2196F3"/>
+  
+  <!-- Collar -->
+  <path d="M85,150 L115,150 L110,160 L90,160 Z" fill="#FFF"/>
+  
+  <!-- Insignia de cuidador -->
+  <circle cx="100" cy="170" r="10" fill="#FFC107"/>
+  <path d="M95,170 L100,175 L105,165" stroke="#FFF" stroke-width="2" fill="none"/>
+</svg>

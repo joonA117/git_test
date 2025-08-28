@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Mascota - PetGuardian</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1><i class="fas fa-paw"></i> PetGuardian</h1>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="buscar-cuidadores.html">Cuidadores</a></li>
+                    <li><a href="mis-mascotas.html">Mis Mascotas</a></li>
+                    <li><a href="reservas.html">Reservas</a></li>
+                    <li><a href="mensajes.html">Mensajes</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <div class="user-menu-toggle">
+                    <img src="img/user-avatar.jpg" alt="Usuario" class="user-avatar">
+                    <span>María G.</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-dropdown">
+                    <ul>
+                        <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                        <li><a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a></li>
+                        <li><a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+                        <li><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="img/user-avatar.jpg" alt="Usuario" class="user-avatar">
+                <h3>María González</h3>
+                <p>Dueño de mascota</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                    <li class="active"><a href="mis-mascotas.html"><i class="fas fa-paw"></i> Mis Mascotas</a></li>
+                    <li><a href="buscar-cuidadores.html"><i class="fas fa-search"></i> Buscar Cuidadores</a></li>
+                    <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> Mis Reservas</a></li>
+                    <li><a href="mensajes.html"><i class="fas fa-comments"></i> Mensajes</a></li>
+                    <li><a href="pagos.html"><i class="fas fa-credit-card"></i> Pagos</a></li>
+                    <li><a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a></li>
+                    <li><a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Perfil de Mascota</h1>
+                <nav class="breadcrumb">
+                    <a href="dashboard.html">Dashboard</a> / 
+                    <a href="mis-mascotas.html">Mis Mascotas</a> / 
+                    <span>Max</span>
+                </nav>
+            </div>
+
+            <div class="pet-profile">
+                <div class="pet-header">
+                    <div class="pet-avatar-container">
+                        <img src="img/dog-avatar.jpg" alt="Max" class="pet-avatar">
+                        <button class="change-avatar-btn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="pet-info">
+                        <h2>Max</h2>
+                        <p><i class="fas fa-dog"></i> Perro - Labrador Retriever</p>
+                        <p><i class="fas fa-birthday-cake"></i> 3 años</p>
+                        <div class="pet-tags">
+                            <span class="tag">Amigable</span>
+                            <span class="tag">Juguetón</span>
+                            <span class="tag">Entrenado</span>
+                        </div>
+                    </div>
+                    <div class="pet-actions">
+                        <button class="btn btn-outline"><i class="fas fa-print"></i> Imprimir Perfil</button>
+                        <button class="btn btn-primary"><i class="fas fa-edit"></i> Editar</button>
+                    </div>
+                </div>
+
+                <div class="pet-tabs">
+                    <button class="tab-btn active" data-tab="info">Información</button>
+                    <button class="tab-btn" data-tab="medical">Historial Médico</button>
+                    <button class="tab-btn" data-tab="care">Cuidados</button>
+                    <button class="tab-btn" data-tab="gallery">Galería</button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- Pestaña de Información -->
+                    <div class="tab-pane active" id="info">
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <h3>Información Básica</h3>
+                                <div class="info-item">
+                                    <span class="info-label">Nombre:</span>
+                                    <span class="info-value">Max</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Especie:</span>
+                                    <span class="info-value">Perro</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Raza:</span>
+                                    <span class="info-value">Labrador Retriever</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Edad:</span>
+                                    <span class="info-value">3 años</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Sexo:</span>
+                                    <span class="info-value">Macho</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Color:</span>
+                                    <span class="info-value">Dorado</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Peso:</span>
+                                    <span class="info-value">28 kg</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Microchip:</span>
+                                    <span class="info-value">Sí - #123456789</span>
+                                </div>
+                            </div>
+
+                            <div class="info-card">
+                                <h3>Personalidad y Comportamiento</h3>
+                                <div class="info-item">
+                                    <span class="info-label">Temperamento:</span>
+                                    <span class="info-value">Amigable, juguetón, sociable</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Nivel de energía:</span>
+                                    <div class="rating">
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Sociabilidad con perros:</span>
+                                    <div class="rating">
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Sociabilidad con gatos:</span>
+                                    <div class="rating">
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Sociabilidad con niños:</span>
+                                    <div class="rating">
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Entrenamiento:</span>
+                                    <div class="rating">
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="fas fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-card">
+                                <h3>Notas Adicionales</h3>
+                                <p>Max es un perro muy activo que disfruta de largos paseos y jugar a buscar la pelota. Es muy sociable con otros perros y personas. Está entrenado para hacer sus necesidades fuera de casa y conoce comandos básicos como sentarse, quedarse y dar la pata.</p>
+                                <p>Le encanta nadar y es importante que tenga acceso a agua fresca en todo momento, especialmente después del ejercicio.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña de Historial Médico -->
+                    <div class="tab-pane" id="medical">
+                        <div class="medical-header">
+                            <h3>Historial Médico</h3>
+                            <button class="btn btn-primary"><i class="fas fa-plus"></i> Añadir Registro</button>
+                        </div>
+
+                        <div class="medical-info">
+                            <div class="info-card">
+                                <h3>Información Veterinaria</h3>
+                                <div class="info-item">
+                                    <span class="info-label">Veterinario:</span>
+                                    <span class="info-value">Dr. Carlos Rodríguez</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Clínica:</span>
+                                    <span class="info-value">Clínica Veterinaria San Martín</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Teléfono:</span>
+                                    <span class="info-value">+123 456 7890</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Última visita:</span>
+                                    <span class="info-value">15/05/2023</span>
+                                </div>
+                            </div>
+
+                            <div class="info-card">
+                                <h3>Vacunas</h3>
+                                <table class="medical-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Vacuna</th>
+                                            <th>Fecha</th>
+                                            <th>Próxima dosis</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Rabia</td>
+                                            <td>15/05/2023</td>
+                                            <td>15/05/2024</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Polivalente</td>
+                                            <td>15/05/2023</td>
+                                            <td>15/05/2024</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Leptospirosis</td>
+                                            <td>15/05/2023</td>
+                                            <td>15/05/2024</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Bordetella</td>
+                                            <td>15/05/2023</td>
+                                            <td>15/11/2023</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-card">
+                                <h3>Desparasitación</h3>
+                                <table class="medical-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo</th>
+                                            <th>Fecha</th>
+                                            <th>Próxima dosis</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Interna</td>
+                                            <td>01/06/2023</td>
+                                            <td>01/09/2023</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Externa</td>
+                                            <td>01/06/2023</td>
+                                            <td>01/07/2023</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-card">
+                                <h3>Condiciones Médicas</h3>
+                                <p>Max no presenta condiciones médicas crónicas. Es alérgico al pollo, por lo que su dieta debe estar libre de este ingrediente.</p>
+                            </div>
+
+                            <div class="info-card">
+                                <h3>Historial de Consultas</h3>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">15/05/2023</div>
+                                        <div class="timeline-content">
+                                            <h4>Revisión anual</h4>
+                                            <p>Vacunación completa y revisión general. Peso: 28kg. Condición física excelente.</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">10/01/2023</div>
+                                        <div class="timeline-content">
+                                            <h4>Consulta por dermatitis</h4>
+                                            <p>Presentó irritación en la piel debido a alergia estacional. Se recetó medicamento tópico.</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">05/08/2022</div>
+                                        <div class="timeline-content">
+                                            <h4>Revisión dental</h4>
+                                            <p>Limpieza dental rutinaria. Sin problemas detectados.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña de Cuidados -->
+                    <div class="tab-pane" id="care">
+                        <div class="care-grid">
+                            <div class="info-card">
+                                <h3>Alimentación</h3>
+                                <div class="info-item">
+                                    <span class="info-label">Tipo de alimento:</span>
+                                    <span class="info-value">Pienso premium para perros adultos</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Marca:</span>
+                                    <span class="info-value">Royal Canin</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Cantidad diaria:</span>
+                                    <span class="info-value">300g (150g mañana, 150g tarde)</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Horarios:</span>
+                                    <span class="info-value">8:00 AM y 6:00 PM</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Alergias:</span>
+                                    <span class="info-value">Pollo</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Premios permitidos:</span>
+                                    <span class="info-value">Galletas dentales, zanahorias</span>
+                                </div>
+                            </div>
+
+                            <div class="info-card">
+                                <h3>Ejercicio</h3>
+                                <div class="info-item">
+                                    <span class="info-label">Paseos diarios:</span>
+                                    <span class="info-value">3 veces al día (mañana, tarde y noche)</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Duración:</span>
+                                    <span class="info-value">30 minutos por paseo</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Actividades favoritas:</span>
+                                    <span class="info-value">Buscar la pelota, nadar, correr</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Nivel de ejercicio:</span>
+                                    <span class="info-value">Alto - Necesita mucha actividad física</span>
+                                </div>
+                            </div>
+
+                            <div class="info-card">
+                                <h3>Rutina Diaria</h3>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">7:00 AM</div>
+                                        <div class="timeline-content">
+                                            <p>Paseo matutino (15-20 minutos)</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">8:00 AM</div>
+                                        <div class="timeline-content">
+                                            <p>Desayuno</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">1:00 PM</div>
+                                        <div class="timeline-content">
+                                            <p>Paseo de mediodía (30-40 minutos)</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">6:00 PM</div>
+                                        <div class="timeline-content">
+                                            <p>Cena</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">8:00 PM</div>
+                                        <div class="timeline-content">
+                                            <p>Paseo nocturno (20-30 minutos)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-card">
+                                <h3>Cuidados Especiales</h3>
+                                <p>Max necesita cepillado de pelo 2-3 veces por semana para controlar la caída de pelo. También requiere limpieza de oídos semanal para prevenir infecciones.</p>
+                                <p>Es importante secarle bien después de nadar o bañarse para evitar problemas de piel.</p>
+                                <p>Cepillado dental 2-3 veces por semana con pasta dental específica para perros.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña de Galería -->
+                    <div class="tab-pane" id="gallery">
+                        <div class="gallery-header">
+                            <h3>Galería de Fotos</h3>
+                            <button class="btn btn-primary"><i class="fas fa-upload"></i> Subir Fotos</button>
+                        </div>
+
+                        <div class="gallery-grid">
+                            <div class="gallery-item">
+                                <img src="img/dog-photo1.jpg" alt="Max en el parque">
+                                <div class="gallery-overlay">
+                                    <div class="gallery-actions">
+                                        <button><i class="fas fa-expand"></i></button>
+                                        <button><i class="fas fa-trash"></i></button>
+                                    </div>
+                                    <div class="gallery-caption">Max en el parque - Junio 2023</div>
+                                </div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="img/dog-photo2.jpg" alt="Max en la playa">
+                                <div class="gallery-overlay">
+                                    <div class="gallery-actions">
+                                        <button><i class="fas fa-expand"></i></button>
+                                        <button><i class="fas fa-trash"></i></button>
+                                    </div>
+                                    <div class="gallery-caption">Max en la playa - Mayo 2023</div>
+                                </div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="img/dog-photo3.jpg" alt="Max jugando con pelota">
+                                <div class="gallery-overlay">
+                                    <div class="gallery-actions">
+                                        <button><i class="fas fa-expand"></i></button>
+                                        <button><i class="fas fa-trash"></i></button>
+                                    </div>
+                                    <div class="gallery-caption">Max jugando - Abril 2023</div>
+                                </div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="img/dog-photo4.jpg" alt="Max durmiendo">
+                                <div class="gallery-overlay">
+                                    <div class="gallery-actions">
+                                        <button><i class="fas fa-expand"></i></button>
+                                        <button><i class="fas fa-trash"></i></button>
+                                    </div>
+                                    <div class="gallery-caption">Max descansando - Marzo 2023</div>
+                                </div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="img/dog-photo5.jpg" alt="Max con su juguete">
+                                <div class="gallery-overlay">
+                                    <div class="gallery-actions">
+                                        <button><i class="fas fa-expand"></i></button>
+                                        <button><i class="fas fa-trash"></i></button>
+                                    </div>
+                                    <div class="gallery-caption">Max con su juguete favorito - Febrero 2023</div>
+                                </div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="img/dog-photo6.jpg" alt="Max en la nieve">
+                                <div class="gallery-overlay">
+                                    <div class="gallery-actions">
+                                        <button><i class="fas fa-expand"></i></button>
+                                        <button><i class="fas fa-trash"></i></button>
+                                    </div>
+                                    <div class="gallery-caption">Max en la nieve - Enero 2023</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/perfil-mascota.js"></script>
+</body>
+</html>

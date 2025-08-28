@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Fondo: cielo y césped -->
+  <rect x="0" y="0" width="400" height="200" fill="#87CEEB"/> <!-- Cielo -->
+  <rect x="0" y="200" width="400" height="100" fill="#7CFC00"/> <!-- Césped -->
+  
+  <!-- Sol -->
+  <circle cx="50" cy="50" r="30" fill="#FFD700"/>
+  <circle cx="50" cy="50" r="40" fill="#FFD700" opacity="0.3"/>
+  
+  <!-- Nubes -->
+  <ellipse cx="120" cy="60" rx="25" ry="15" fill="white"/>
+  <ellipse cx="140" cy="60" rx="30" ry="20" fill="white"/>
+  <ellipse cx="160" cy="60" rx="25" ry="15" fill="white"/>
+  
+  <ellipse cx="320" cy="40" rx="20" ry="10" fill="white"/>
+  <ellipse cx="340" cy="40" rx="25" ry="15" fill="white"/>
+  <ellipse cx="360" cy="40" rx="20" ry="10" fill="white"/>
+  
+  <!-- Árboles -->
+  <rect x="50" y="150" width="10" height="50" fill="#8B4513"/> <!-- Tronco -->
+  <circle cx="55" cy="150" r="25" fill="#228B22"/> <!-- Copa -->
+  
+  <rect x="350" y="170" width="10" height="30" fill="#8B4513"/> <!-- Tronco -->
+  <circle cx="355" cy="170" r="20" fill="#228B22"/> <!-- Copa -->
+  
+  <!-- Banco del parque -->
+  <rect x="250" y="210" width="80" height="10" fill="#8B4513"/> <!-- Asiento -->
+  <rect x="260" y="220" width="5" height="20" fill="#8B4513"/> <!-- Pata izquierda -->
+  <rect x="315" y="220" width="5" height="20" fill="#8B4513"/> <!-- Pata derecha -->
+  
+  <!-- Perro -->
+  <g transform="translate(150, 220)">
+    <!-- Cuerpo -->
+    <ellipse cx="0" cy="0" rx="30" ry="20" fill="#D2B48C"/>
+    
+    <!-- Cabeza -->
+    <circle cx="-25" cy="-10" r="15" fill="#D2B48C"/>
+    
+    <!-- Orejas -->
+    <path d="M-35,-20 L-45,-30 L-25,-25 Z" fill="#A0522D"/>
+    <path d="M-15,-20 L-5,-30 L-25,-25 Z" fill="#A0522D"/>
+    
+    <!-- Cara -->
+    <circle cx="-30" cy="-10" r="2" fill="black"/> <!-- Ojo izquierdo -->
+    <circle cx="-20" cy="-10" r="2" fill="black"/> <!-- Ojo derecho -->
+    <ellipse cx="-25" cy="-5" rx="3" ry="2" fill="black"/> <!-- Nariz -->
+    <path d="M-30,-2 Q-25,2 -20,-2" fill="none" stroke="black" stroke-width="1"/> <!-- Boca -->
+    
+    <!-- Cola -->
+    <path d="M30,0 Q40,-15 45,-5" fill="none" stroke="#D2B48C" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Patas -->
+    <rect x="-20" y="15" width="5" height="15" fill="#D2B48C"/> <!-- Pata delantera izquierda -->
+    <rect x="-5" y="15" width="5" height="15" fill="#D2B48C"/> <!-- Pata delantera derecha -->
+    <rect x="10" y="15" width="5" height="15" fill="#D2B48C"/> <!-- Pata trasera izquierda -->
+    <rect x="25" y="15" width="5" height="15" fill="#D2B48C"/> <!-- Pata trasera derecha -->
+  </g>
+  
+  <!-- Pelota -->
+  <circle cx="100" cy="240" r="10" fill="red"/>
+  <path d="M95,235 L105,245 M95,245 L105,235" stroke="white" stroke-width="2"/>
+  
+  <!-- Camino -->
+  <path d="M0,250 C100,230 300,270 400,250" fill="none" stroke="#D2B48C" stroke-width="15" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - PetGuardian</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/configuracion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-paw"></i> PetGuardian</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#como-funciona">Cómo Funciona</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-primary">Registrarse</a>
+            </div>
+            <div class="user-menu">
+                <div class="user-menu-toggle">
+                    <img src="img/user-avatar.jpg" alt="Usuario" class="user-avatar">
+                    <span class="user-name">Ana García</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-dropdown">
+                    <ul>
+                        <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                        <li><a href="mis-mascotas.html"><i class="fas fa-paw"></i> Mis Mascotas</a></li>
+                        <li><a href="reservas.html"><i class="fas fa-calendar-check"></i> Mis Reservas</a></li>
+                        <li><a href="monitoreo.html"><i class="fas fa-desktop"></i> Dashboard</a></li>
+                        <li><a href="chat.html"><i class="fas fa-comments"></i> Mensajes</a></li>
+                        <li><a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a></li>
+                        <li><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="img/user-avatar.jpg" alt="Usuario" class="user-avatar">
+                <h3>Ana García</h3>
+                <p>Dueño de mascota</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                    <li><a href="mis-mascotas.html"><i class="fas fa-paw"></i> Mis Mascotas</a></li>
+                    <li><a href="reservas.html"><i class="fas fa-calendar-check"></i> Mis Reservas</a></li>
+                    <li><a href="buscar-cuidadores.html"><i class="fas fa-search"></i> Buscar Cuidadores</a></li>
+                    <li><a href="monitoreo.html"><i class="fas fa-desktop"></i> Dashboard</a></li>
+                    <li><a href="chat.html"><i class="fas fa-comments"></i> Mensajes</a></li>
+                    <li class="active"><a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Configuración</h1>
+                <p>Personaliza tu experiencia en PetGuardian</p>
+            </div>
+
+            <div class="config-container">
+                <div class="config-sidebar">
+                    <ul class="config-nav">
+                        <li class="active" data-section="account"><i class="fas fa-user-circle"></i> Cuenta</li>
+                        <li data-section="notifications"><i class="fas fa-bell"></i> Notificaciones</li>
+                        <li data-section="privacy"><i class="fas fa-lock"></i> Privacidad</li>
+                        <li data-section="payment"><i class="fas fa-credit-card"></i> Métodos de pago</li>
+                        <li data-section="preferences"><i class="fas fa-sliders-h"></i> Preferencias</li>
+                        <li data-section="security"><i class="fas fa-shield-alt"></i> Seguridad</li>
+                    </ul>
+                </div>
+
+                <div class="config-content">
+                    <!-- Sección de Cuenta -->
+                    <div class="config-section active" id="account">
+                        <h2>Configuración de cuenta</h2>
+                        
+                        <div class="config-card">
+                            <h3>Información personal</h3>
+                            <form id="personal-info-form">
+                                <div class="form-group">
+                                    <label for="name">Nombre completo</label>
+                                    <input type="text" id="name" class="form-control" value="Ana García" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Correo electrónico</label>
+                                    <input type="email" id="email" class="form-control" value="ana.garcia@example.com" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone">Teléfono</label>
+                                    <input type="tel" id="phone" class="form-control" value="+34 612 345 678">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="address">Dirección</label>
+                                    <input type="text" id="address" class="form-control" value="Calle Gran Vía 123, Madrid">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="birthday">Fecha de nacimiento</label>
+                                    <input type="date" id="birthday" class="form-control" value="1990-05-15">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="dni">DNI/NIE</label>
+                                    <input type="text" id="dni" class="form-control" value="12345678A">
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                            </form>
+                        </div>
+                        
+                        <div class="config-card">
+                            <h3>Foto de perfil</h3>
+                            <div class="profile-photo-container">
+                                <div class="current-photo">
+                                    <img src="img/user-avatar.jpg" alt="Foto de perfil" id="profile-photo">
+                                </div>
+                                <div class="photo-actions">
+                                    <button class="btn btn-outline" id="upload-photo"><i class="fas fa-upload"></i> Subir foto</button>
+                                    <button class="btn btn-outline" id="remove-photo"><i class="fas fa-trash"></i> Eliminar</button>
+                                    <input type="file" id="photo-input" accept="image/*" style="display: none;">
+                                </div>
+                                <p class="photo-tip">Recomendado: imagen cuadrada de al menos 200x200 píxeles</p>
+                            </div>
+                        </div>
+                        
+                        <div class="config-card danger-zone">
+                            <h3>Zona de peligro</h3>
+                            <p>Las siguientes acciones son permanentes y no se pueden deshacer.</p>
+                            
+                            <div class="danger-actions">
+                                <button class="btn btn-warning" id="deactivate-account"><i class="fas fa-user-slash"></i> Desactivar cuenta</button>
+                                <button class="btn btn-danger" id="delete-account"><i class="fas fa-trash-alt"></i> Eliminar cuenta permanentemente</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sección de Notificaciones -->
+                    <div class="config-section" id="notifications">
+                        <h2>Configuración de notificaciones</h2>
+                        
+                        <div class="config-card">
+                            <h3>Notificaciones por correo electrónico</h3>
+                            
+                            <div class="toggle-list">
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Reservas</h4>
+                                        <p>Recibe notificaciones sobre tus reservas (confirmaciones, recordatorios, etc.)</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Mensajes</h4>
+                                        <p>Recibe notificaciones cuando recibas nuevos mensajes</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Valoraciones</h4>
+                                        <p>Recibe notificaciones cuando recibas nuevas valoraciones</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Promociones</h4>
+                                        <p>Recibe ofertas y promociones especiales de PetGuardian</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Boletín informativo</h4>
+                                        <p>Recibe nuestro boletín mensual con noticias y consejos</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="config-card">
+                            <h3>Notificaciones push</h3>
+                            
+                            <div class="toggle-list">
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Reservas</h4>
+                                        <p>Recibe notificaciones push sobre tus reservas</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Mensajes</h4>
+                                        <p>Recibe notificaciones push cuando recibas nuevos mensajes</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Recordatorios</h4>
+                                        <p>Recibe recordatorios de próximas reservas</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" id="save-notifications">Guardar preferencias</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Sección de Privacidad -->
+                    <div class="config-section" id="privacy">
+                        <h2>Configuración de privacidad</h2>
+                        
+                        <div class="config-card">
+                            <h3>Visibilidad del perfil</h3>
+                            
+                            <div class="toggle-list">
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Perfil público</h4>
+                                        <p>Permite que otros usuarios vean tu perfil</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Mostrar valoraciones</h4>
+                                        <p>Permite que otros usuarios vean tus valoraciones</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Mostrar mascotas</h4>
+                                        <p>Permite que otros usuarios vean tus mascotas</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="config-card">
+                            <h3>Datos personales</h3>
+                            
+                            <div class="toggle-list">
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Compartir ubicación</h4>
+                                        <p>Permite que la aplicación use tu ubicación para encontrar cuidadores cercanos</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Datos para mejoras</h4>
+                                        <p>Permite que usemos datos anónimos para mejorar nuestros servicios</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" id="save-privacy">Guardar preferencias</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Sección de Métodos de pago -->
+                    <div class="config-section" id="payment">
+                        <h2>Métodos de pago</h2>
+                        
+                        <div class="config-card">
+                            <h3>Tarjetas guardadas</h3>
+                            
+                            <div class="payment-methods">
+                                <div class="payment-method">
+                                    <div class="payment-info">
+                                        <div class="card-icon visa"></div>
+                                        <div class="card-details">
+                                            <h4>Visa terminada en 4567</h4>
+                                            <p>Expira: 05/2025</p>
+                                        </div>
+                                    </div>
+                                    <div class="payment-actions">
+                                        <button class="btn-icon edit-payment"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon delete-payment"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method">
+                                    <div class="payment-info">
+                                        <div class="card-icon mastercard"></div>
+                                        <div class="card-details">
+                                            <h4>Mastercard terminada en 8901</h4>
+                                            <p>Expira: 11/2024</p>
+                                        </div>
+                                    </div>
+                                    <div class="payment-actions">
+                                        <button class="btn-icon edit-payment"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon delete-payment"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-outline" id="add-payment"><i class="fas fa-plus"></i> Añadir método de pago</button>
+                        </div>
+                        
+                        <div class="config-card">
+                            <h3>Facturación</h3>
+                            
+                            <div class="form-group">
+                                <label for="billing-name">Nombre de facturación</label>
+                                <input type="text" id="billing-name" class="form-control" value="Ana García">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="billing-address">Dirección de facturación</label>
+                                <input type="text" id="billing-address" class="form-control" value="Calle Gran Vía 123, Madrid">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="billing-nif">NIF/CIF</label>
+                                <input type="text" id="billing-nif" class="form-control" value="12345678A">
+                            </div>
+                            
+                            <button class="btn btn-primary" id="save-billing">Guardar información de facturación</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Sección de Preferencias -->
+                    <div class="config-section" id="preferences">
+                        <h2>Preferencias</h2>
+                        
+                        <div class="config-card">
+                            <h3>Idioma y región</h3>
+                            
+                            <div class="form-group">
+                                <label for="language">Idioma</label>
+                                <select id="language" class="form-control">
+                                    <option value="es" selected>Español</option>
+                                    <option value="en">English</option>
+                                    <option value="fr">Français</option>
+                                    <option value="de">Deutsch</option>
+                                    <option value="it">Italiano</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="region">Región</label>
+                                <select id="region" class="form-control">
+                                    <option value="es" selected>España</option>
+                                    <option value="fr">Francia</option>
+                                    <option value="de">Alemania</option>
+                                    <option value="it">Italia</option>
+                                    <option value="uk">Reino Unido</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="timezone">Zona horaria</label>
+                                <select id="timezone" class="form-control">
+                                    <option value="europe-madrid" selected>(GMT+01:00) Madrid</option>
+                                    <option value="europe-london">(GMT+00:00) Londres</option>
+                                    <option value="europe-paris">(GMT+01:00) París</option>
+                                    <option value="europe-berlin">(GMT+01:00) Berlín</option>
+                                    <option value="europe-rome">(GMT+01:00) Roma</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="config-card">
+                            <h3>Apariencia</h3>
+                            
+                            <div class="form-group">
+                                <label>Tema</label>
+                                <div class="theme-selector">
+                                    <div class="theme-option">
+                                        <input type="radio" name="theme" id="theme-light" value="light" checked>
+                                        <label for="theme-light">
+                                            <div class="theme-preview light"></div>
+                                            <span>Claro</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="theme-option">
+                                        <input type="radio" name="theme" id="theme-dark" value="dark">
+                                        <label for="theme-dark">
+                                            <div class="theme-preview dark"></div>
+                                            <span>Oscuro</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="theme-option">
+                                        <input type="radio" name="theme" id="theme-system" value="system">
+                                        <label for="theme-system">
+                                            <div class="theme-preview system"></div>
+                                            <span>Sistema</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" id="save-preferences">Guardar preferencias</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Sección de Seguridad -->
+                    <div class="config-section" id="security">
+                        <h2>Seguridad</h2>
+                        
+                        <div class="config-card">
+                            <h3>Cambiar contraseña</h3>
+                            
+                            <form id="password-form">
+                                <div class="form-group">
+                                    <label for="current-password">Contraseña actual</label>
+                                    <input type="password" id="current-password" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="new-password">Nueva contraseña</label>
+                                    <input type="password" id="new-password" class="form-control" required>
+                                    <div class="password-strength">
+                                        <div class="strength-bar">
+                                            <div class="strength-level" style="width: 0%"></div>
+                                        </div>
+                                        <span class="strength-text">Introduce una contraseña</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="confirm-password">Confirmar nueva contraseña</label>
+                                    <input type="password" id="confirm-password" class="form-control" required>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Cambiar contraseña</button>
+                            </form>
+                        </div>
+                        
+                        <div class="config-card">
+                            <h3>Verificación en dos pasos</h3>
+                            
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <h4>Activar verificación en dos pasos</h4>
+                                    <p>Añade una capa extra de seguridad a tu cuenta</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="two-factor">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="two-factor-setup" style="display: none;">
+                                <p>Configura la verificación en dos pasos escaneando el código QR con tu aplicación de autenticación.</p>
+                                
+                                <div class="qr-container">
+                                    <img src="img/qr-placeholder.png" alt="Código QR" class="qr-code">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="verification-code">Código de verificación</label>
+                                    <input type="text" id="verification-code" class="form-control" placeholder="Introduce el código de 6 dígitos">
+                                </div>
+                                
+                                <button class="btn btn-primary" id="verify-code">Verificar y activar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="config-card">
+                            <h3>Sesiones activas</h3>
+                            
+                            <div class="sessions-list">
+                                <div class="session-item current">
+                                    <div class="session-info">
+                                        <i class="fas fa-laptop"></i>
+                                        <div class="session-details">
+                                            <h4>Windows - Chrome</h4>
+                                            <p>Madrid, España - Ahora mismo</p>
+                                        </div>
+                                        <span class="session-badge">Actual</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="session-item">
+                                    <div class="session-info">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <div class="session-details">
+                                            <h4>iPhone - Safari</h4>
+                                            <p>Madrid, España - Hace 2 horas</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon end-session"><i class="fas fa-times"></i></button>
+                                </div>
+                                
+                                <div class="session-item">
+                                    <div class="session-info">
+                                        <i class="fas fa-tablet-alt"></i>
+                                        <div class="session-details">
+                                            <h4>iPad - Safari</h4>
+                                            <p>Barcelona, España - Hace 3 días</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon end-session"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-warning" id="end-all-sessions">Cerrar todas las sesiones</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2><i class="fas fa-paw"></i> PetGuardian</h2>
+                    <p>Conectando dueños de mascotas con cuidadores calificados</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h3>Enlaces rápidos</h3>
+                        <ul>
+                            <li><a href="#">Inicio</a></li>
+                            <li><a href="#">Servicios</a></li>
+                            <li><a href="#">Cómo funciona</a></li>
+                            <li><a href="#">Testimonios</a></li>
+                            <li><a href="#">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Servicios</h3>
+                        <ul>
+                            <li><a href="#">Alojamiento</a></li>
+                            <li><a href="#">Paseo de perros</a></li>
+                            <li><a href="#">Guardería</a></li>
+                            <li><a href="#">Visitas a domicilio</a></li>
+                            <li><a href="#">Entrenamiento</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="#">Términos y condiciones</a></li>
+                            <li><a href="#">Política de privacidad</a></li>
+                            <li><a href="#">Política de cookies</a></li>
+                            <li><a href="#">Aviso legal</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <h3>Síguenos</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-envelope"></i> info@petguardian.com</p>
+                        <p><i class="fas fa-phone"></i> +34 912 345 678</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 PetGuardian. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/configuracion.js"></script>
+</body>
+</html>

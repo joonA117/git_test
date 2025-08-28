@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - PetGuardian</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">PetGuardian</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="mis-mascotas.html">Mis Mascotas</a></li>
+                    <li><a href="reservas.html">Reservas</a></li>
+                    <li><a href="monitoreo.html">Monitoreo</a></li>
+                    <li><a href="chat.html" class="active">Chat</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <div class="user-menu-toggle">
+                    <img src="img/user-avatar.jpg" alt="Usuario" class="user-avatar">
+                    <span class="user-name">Juan Pérez</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-dropdown">
+                    <ul>
+                        <li><a href="#"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Configuración</a></li>
+                        <li><a href="#"><i class="fas fa-credit-card"></i> Pagos</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+                        <li><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <img src="img/user-avatar.jpg" alt="Usuario" class="user-avatar">
+                <div class="user-info">
+                    <h3>Juan Pérez</h3>
+                    <p>Dueño de mascota</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="mis-mascotas.html"><i class="fas fa-paw"></i> Mis Mascotas</a></li>
+                    <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> Reservas</a></li>
+                    <li><a href="monitoreo.html"><i class="fas fa-video"></i> Monitoreo</a></li>
+                    <li><a href="chat.html" class="active"><i class="fas fa-comments"></i> Chat</a></li>
+                    <li><a href="#"><i class="fas fa-credit-card"></i> Pagos</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Recompensas</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Configuración</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <div class="chat-search">
+                        <input type="text" placeholder="Buscar conversaciones..." id="chat-search">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="chat-tabs">
+                        <button class="chat-tab active" data-tab="all">Todos</button>
+                        <button class="chat-tab" data-tab="active">Activos</button>
+                        <button class="chat-tab" data-tab="archived">Archivados</button>
+                    </div>
+                    <div class="chat-list">
+                        <div class="chat-item active" data-chat-id="1">
+                            <div class="chat-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                                <span class="status-indicator online"></span>
+                            </div>
+                            <div class="chat-info">
+                                <div class="chat-header">
+                                    <h4>Ana García</h4>
+                                    <span class="chat-time">12:45</span>
+                                </div>
+                                <div class="chat-preview">
+                                    <p>Max está muy contento en el parque...</p>
+                                </div>
+                                <div class="chat-meta">
+                                    <span class="chat-service">Paseo - Max</span>
+                                    <span class="unread-count">2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-item" data-chat-id="2">
+                            <div class="chat-avatar">
+                                <img src="img/caregiver-2.jpg" alt="Carlos Ruiz">
+                                <span class="status-indicator offline"></span>
+                            </div>
+                            <div class="chat-info">
+                                <div class="chat-header">
+                                    <h4>Carlos Ruiz</h4>
+                                    <span class="chat-time">Ayer</span>
+                                </div>
+                                <div class="chat-preview">
+                                    <p>Luna ya está lista para recoger...</p>
+                                </div>
+                                <div class="chat-meta">
+                                    <span class="chat-service">Guardería - Luna</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-item" data-chat-id="3">
+                            <div class="chat-avatar">
+                                <img src="img/caregiver-3.jpg" alt="María López">
+                                <span class="status-indicator away"></span>
+                            </div>
+                            <div class="chat-info">
+                                <div class="chat-header">
+                                    <h4>María López</h4>
+                                    <span class="chat-time">Lun</span>
+                                </div>
+                                <div class="chat-preview">
+                                    <p>¿Podemos reprogramar la visita del...</p>
+                                </div>
+                                <div class="chat-meta">
+                                    <span class="chat-service">Visita - Rocky</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-item" data-chat-id="4">
+                            <div class="chat-avatar">
+                                <img src="img/vet-1.jpg" alt="Dr. Martínez">
+                                <span class="status-indicator online"></span>
+                            </div>
+                            <div class="chat-info">
+                                <div class="chat-header">
+                                    <h4>Dr. Martínez</h4>
+                                    <span class="chat-time">Dom</span>
+                                </div>
+                                <div class="chat-preview">
+                                    <p>Los resultados de Max están listos...</p>
+                                </div>
+                                <div class="chat-meta">
+                                    <span class="chat-service">Veterinario</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-item" data-chat-id="5">
+                            <div class="chat-avatar">
+                                <img src="img/caregiver-4.jpg" alt="Laura Sánchez">
+                                <span class="status-indicator offline"></span>
+                            </div>
+                            <div class="chat-info">
+                                <div class="chat-header">
+                                    <h4>Laura Sánchez</h4>
+                                    <span class="chat-time">15/05</span>
+                                </div>
+                                <div class="chat-preview">
+                                    <p>Gracias por la propina, fue un...</p>
+                                </div>
+                                <div class="chat-meta">
+                                    <span class="chat-service">Paseo - Luna</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <div class="chat-contact">
+                            <img src="img/caregiver-1.jpg" alt="Ana García" class="contact-avatar">
+                            <div class="contact-info">
+                                <h3>Ana García</h3>
+                                <p>Cuidadora • En línea</p>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="btn-icon" title="Llamada de voz">
+                                <i class="fas fa-phone-alt"></i>
+                            </button>
+                            <button class="btn-icon" title="Videollamada">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button class="btn-icon" title="Ver perfil">
+                                <i class="fas fa-user"></i>
+                            </button>
+                            <button class="btn-icon" title="Más opciones">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-body" id="chat-messages">
+                        <div class="chat-date">Hoy</div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">10:15</span>
+                                </div>
+                                <p>¡Buenos días! Ya llegué al parque con Max. Está muy emocionado hoy.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">10:16</span>
+                                </div>
+                                <div class="message-image">
+                                    <img src="img/dog-park.jpg" alt="Max en el parque">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message sent">
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-time">10:20</span>
+                                </div>
+                                <p>¡Qué bien! Se ve muy feliz. ¿Ya desayunó?</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">10:22</span>
+                                </div>
+                                <p>Sí, le di su comida antes de salir como me indicaste. Se la comió toda.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message sent">
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-time">10:25</span>
+                                </div>
+                                <p>Perfecto, gracias. Recuerda que después del paseo tiene que tomar su medicamento.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">10:30</span>
+                                </div>
+                                <p>Claro, lo tengo anotado. ¿Prefieres que te envíe un video cuando se lo dé?</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message sent">
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-time">10:32</span>
+                                </div>
+                                <p>Sí, por favor. Es la primera vez que toma este medicamento y quiero asegurarme de que no tenga problemas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">10:35</span>
+                                </div>
+                                <p>No hay problema. Te enviaré un video cuando regresemos del paseo.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">11:15</span>
+                                </div>
+                                <p>Ya estamos de regreso. Max jugó mucho con otros perros y ahora está un poco cansado.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">11:20</span>
+                                </div>
+                                <div class="message-video">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-play-circle"></i>
+                                        <span>Video: Max tomando su medicamento</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">11:21</span>
+                                </div>
+                                <p>Como puedes ver, se tomó el medicamento sin problemas. Ahora está descansando un poco.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message sent">
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-time">11:25</span>
+                                </div>
+                                <p>¡Muchas gracias por el video! Me quedo más tranquilo. ¿A qué hora termina el servicio hoy?</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">11:30</span>
+                                </div>
+                                <p>El servicio termina a las 14:00. ¿Necesitas que me quede más tiempo?</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message sent">
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-time">11:32</span>
+                                </div>
+                                <p>No, está bien. Llegaré a casa a las 14:30, así que es perfecto.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="message-avatar">
+                                <img src="img/caregiver-1.jpg" alt="Ana García">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-info">
+                                    <span class="message-sender">Ana García</span>
+                                    <span class="message-time">12:45</span>
+                                </div>
+                                <p>Max está muy contento en el parque. Acaba de hacer un nuevo amigo, un labrador muy simpático.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-footer">
+                        <button class="btn-icon attachment-btn">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <div class="message-input-container">
+                            <input type="text" id="chat-input" placeholder="Escribe un mensaje...">
+                            <div class="input-actions">
+                                <button class="btn-icon emoji-btn">
+                                    <i class="far fa-smile"></i>
+                                </button>
+                                <button class="btn-icon location-btn">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="chat-details">
+                    <div class="details-header">
+                        <h3>Detalles</h3>
+                        <button class="btn-icon close-details">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="details-content">
+                        <div class="details-section">
+                            <h4>Servicio actual</h4>
+                            <div class="service-card">
+                                <div class="service-header">
+                                    <div class="service-pet">
+                                        <img src="img/dog-avatar.jpg" alt="Max" class="pet-avatar">
+                                        <span>Max</span>
+                                    </div>
+                                    <div class="service-type">
+                                        <i class="fas fa-walking"></i>
+                                        <span>Paseo</span>
+                                    </div>
+                                </div>
+                                <div class="service-info">
+                                    <div class="info-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Hoy, 10:00 - 14:00</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Parque Central</span>
+                                    </div>
+                                </div>
+                                <div class="service-actions">
+                                    <button class="btn btn-outline">Ver detalles</button>
+                                    <button class="btn btn-primary">Monitoreo en vivo</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="details-section">
+                            <h4>Archivos compartidos</h4>
+                            <div class="shared-files">
+                                <div class="file-tabs">
+                                    <button class="file-tab active" data-tab="media">Multimedia</button>
+                                    <button class="file-tab" data-tab="docs">Documentos</button>
+                                    <button class="file-tab" data-tab="links">Enlaces</button>
+                                </div>
+                                
+                                <div class="file-content active" id="media-files">
+                                    <div class="media-grid">
+                                        <div class="media-item">
+                                            <img src="img/dog-park.jpg" alt="Max en el parque">
+                                        </div>
+                                        <div class="media-item video">
+                                            <div class="video-overlay">
+                                                <i class="fas fa-play"></i>
+                                            </div>
+                                            <img src="img/dog-play.jpg" alt="Max jugando">
+                                        </div>
+                                        <div class="media-item">
+                                            <img src="img/dog-sleep.jpg" alt="Max durmiendo">
+                                        </div>
+                                        <div class="media-item">
+                                            <img src="img/dog-walk.jpg" alt="Max paseando">
+                                        </div>
+                                        <div class="media-more">
+                                            <span>Ver todos</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="file-content" id="docs-files">
+                                    <div class="file-list">
+                                        <div class="file-item">
+                                            <i class="fas fa-file-pdf"></i>
+                                            <div class="file-info">
+                                                <span class="file-name">Instrucciones_Max.pdf</span>
+                                                <span class="file-meta">PDF • 2.3 MB • 15/05/2023</span>
+                                            </div>
+                                            <button class="btn-icon">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </div>
+                                        <div class="file-item">
+                                            <i class="fas fa-file-alt"></i>
+                                            <div class="file-info">
+                                                <span class="file-name">Medicamentos_Mayo.txt</span>
+                                                <span class="file-meta">TXT • 15 KB • 01/05/2023</span>
+                                            </div>
+                                            <button class="btn-icon">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="file-content" id="links-files">
+                                    <div class="link-list">
+                                        <div class="link-item">
+                                            <i class="fas fa-link"></i>
+                                            <div class="link-info">
+                                                <span class="link-title">Consejos para pasear a tu perro</span>
+                                                <span class="link-url">petguardian.com/blog/consejos-paseo</span>
+                                            </div>
+                                            <button class="btn-icon">
+                                                <i class="fas fa-external-link-alt"></i>
+                                            </button>
+                                        </div>
+                                        <div class="link-item">
+                                            <i class="fas fa-link"></i>
+                                            <div class="link-info">
+                                                <span class="link-title">Parques pet-friendly en la ciudad</span>
+                                                <span class="link-url">petguardian.com/maps/parques</span>
+                                            </div>
+                                            <button class="btn-icon">
+                                                <i class="fas fa-external-link-alt"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="details-section">
+                            <h4>Cuidador</h4>
+                            <div class="caregiver-profile">
+                                <div class="caregiver-header">
+                                    <img src="img/caregiver-1.jpg" alt="Ana García" class="caregiver-avatar">
+                                    <div class="caregiver-info">
+                                        <h5>Ana García</h5>
+                                        <div class="caregiver-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span>4.9</span>
+                                            <span class="rating-count">(124 reseñas)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="caregiver-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-value">56</span>
+                                        <span class="stat-label">Servicios</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-value">3</span>
+                                        <span class="stat-label">Años exp.</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-value">12</span>
+                                        <span class="stat-label">Clientes</span>
+                                    </div>
+                                </div>
+                                <div class="caregiver-actions">
+                                    <button class="btn btn-outline">Ver perfil</button>
+                                    <button class="btn btn-primary">Reservar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

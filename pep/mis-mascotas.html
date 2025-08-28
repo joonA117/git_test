@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Mascotas - PetGuardian</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1><i class="fas fa-paw"></i> PetGuardian</h1>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="buscar-cuidadores.html">Cuidadores</a></li>
+                    <li><a href="mis-mascotas.html" class="active">Mis Mascotas</a></li>
+                    <li><a href="reservas.html">Reservas</a></li>
+                    <li><a href="mensajes.html">Mensajes</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <div class="user-menu-toggle">
+                    <img src="img/user-avatar.jpg" alt="Usuario" class="user-avatar">
+                    <span>María G.</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-dropdown" style="position: absolute; right: 0; top: 100%;">
+                    <ul>
+                        <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                        <li><a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a></li>
+                        <li><a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+                        <li><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Mis Mascotas</h1>
+                <button class="btn btn-primary" id="add-pet-btn">
+                    <i class="fas fa-plus"></i> Añadir Mascota
+                </button>
+            </div>
+
+            <div class="pets-container">
+                <div class="pet-card">
+                    <div class="pet-card-header">
+                        <img src="img/dog-avatar.jpg" alt="Max" class="pet-avatar">
+                        <div class="pet-status active" title="Activo"></div>
+                    </div>
+                    <div class="pet-card-body">
+                        <h3>Max</h3>
+                        <p><i class="fas fa-dog"></i> Labrador Retriever</p>
+                        <p><i class="fas fa-birthday-cake"></i> 3 años</p>
+                        <div class="pet-tags">
+                            <span class="tag">Amigable</span>
+                            <span class="tag">Juguetón</span>
+                        </div>
+                    </div>
+                    <div class="pet-card-footer">
+                        <a href="perfil-mascota.html" class="btn btn-outline btn-sm">Ver Perfil</a>
+                        <button class="btn btn-primary btn-sm">Agendar Cuidado</button>
+                    </div>
+                </div>
+
+                <div class="pet-card">
+                    <div class="pet-card-header">
+                        <img src="img/cat-avatar.jpg" alt="Luna" class="pet-avatar">
+                        <div class="pet-status active" title="Activo"></div>
+                    </div>
+                    <div class="pet-card-body">
+                        <h3>Luna</h3>
+                        <p><i class="fas fa-cat"></i> Siamés</p>
+                        <p><i class="fas fa-birthday-cake"></i> 2 años</p>
+                        <div class="pet-tags">
+                            <span class="tag">Tranquila</span>
+                            <span class="tag">Independiente</span>
+                        </div>
+                    </div>
+                    <div class="pet-card-footer">
+                        <a href="#" class="btn btn-outline btn-sm">Ver Perfil</a>
+                        <button class="btn btn-primary btn-sm">Agendar Cuidado</button>
+                    </div>
+                </div>
+
+                <div class="pet-card">
+                    <div class="pet-card-header">
+                        <img src="img/bird-avatar.jpg" alt="Paco" class="pet-avatar">
+                        <div class="pet-status active" title="Activo"></div>
+                    </div>
+                    <div class="pet-card-body">
+                        <h3>Paco</h3>
+                        <p><i class="fas fa-crow"></i> Periquito</p>
+                        <p><i class="fas fa-birthday-cake"></i> 1 año</p>
+                        <div class="pet-tags">
+                            <span class="tag">Cantarín</span>
+                            <span class="tag">Colorido</span>
+                        </div>
+                    </div>
+                    <div class="pet-card-footer">
+                        <a href="#" class="btn btn-outline btn-sm">Ver Perfil</a>
+                        <button class="btn btn-primary btn-sm">Agendar Cuidado</button>
+                    </div>
+                </div>
+
+                <div class="pet-card add-pet-card">
+                    <div class="add-pet-content">
+                        <div class="add-pet-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Añadir Nueva Mascota</h3>
+                        <p>Registra una nueva mascota en tu perfil</p>
+                        <button class="btn btn-outline">Añadir Mascota</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider">
+                <h2>Cuidados Recientes</h2>
+            </div>
+
+            <div class="recent-care">
+                <div class="care-card">
+                    <div class="care-card-header">
+                        <div class="care-date">
+                            <span class="day">15</span>
+                            <span class="month">Jun</span>
+                        </div>
+                        <div class="care-status completed">
+                            <span>Completado</span>
+                        </div>
+                    </div>
+                    <div class="care-card-body">
+                        <div class="care-pet-info">
+                            <img src="img/dog-avatar.jpg" alt="Max" class="pet-avatar-small">
+                            <div>
+                                <h4>Max</h4>
+                                <p>Paseo - 60 min</p>
+                            </div>
+                        </div>
+                        <div class="care-provider-info">
+                            <img src="img/caregiver-avatar.jpg" alt="Carlos" class="caregiver-avatar-small">
+                            <div>
+                                <h4>Carlos Ruiz</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="care-card-footer">
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> Ver Detalles</button>
+                        <button class="btn btn-primary btn-sm"><i class="fas fa-redo"></i> Repetir</button>
+                    </div>
+                </div>
+
+                <div class="care-card">
+                    <div class="care-card-header">
+                        <div class="care-date">
+                            <span class="day">10</span>
+                            <span class="month">Jun</span>
+                        </div>
+                        <div class="care-status completed">
+                            <span>Completado</span>
+                        </div>
+                    </div>
+                    <div class="care-card-body">
+                        <div class="care-pet-info">
+                            <img src="img/cat-avatar.jpg" alt="Luna" class="pet-avatar-small">
+                            <div>
+                                <h4>Luna</h4>
+                                <p>Visita a domicilio - 30 min</p>
+                            </div>
+                        </div>
+                        <div class="care-provider-info">
+                            <img src="img/caregiver-avatar2.jpg" alt="Ana" class="caregiver-avatar-small">
+                            <div>
+                                <h4>Ana Martínez</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="care-card-footer">
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> Ver Detalles</button>
+                        <button class="btn btn-primary btn-sm"><i class="fas fa-redo"></i> Repetir</button>
+                    </div>
+                </div>
+
+                <div class="care-card">
+                    <div class="care-card-header">
+                        <div class="care-date">
+                            <span class="day">05</span>
+                            <span class="month">Jun</span>
+                        </div>
+                        <div class="care-status completed">
+                            <span>Completado</span>
+                        </div>
+                    </div>
+                    <div class="care-card-body">
+                        <div class="care-pet-info">
+                            <img src="img/dog-avatar.jpg" alt="Max" class="pet-avatar-small">
+                            <div>
+                                <h4>Max</h4>
+                                <p>Guardería - 1 día</p>
+                            </div>
+                        </div>
+                        <div class="care-provider-info">
+                            <img src="img/caregiver-avatar3.jpg" alt="Laura" class="caregiver-avatar-small">
+                            <div>
+                                <h4>Laura Sánchez</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span>4.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="care-card-footer">
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> Ver Detalles</button>
+                        <button class="btn btn-primary btn-sm"><i class="fas fa-redo"></i> Repetir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider">
+                <h2>Próximos Cuidados</h2>
+            </div>
+
+            <div class="upcoming-care">
+                <div class="care-card">
+                    <div class="care-card-header">
+                        <div class="care-date upcoming">
+                            <span class="day">25</span>
+                            <span class="month">Jun</span>
+                        </div>
+                        <div class="care-status scheduled">
+                            <span>Programado</span>
+                        </div>
+                    </div>
+                    <div class="care-card-body">
+                        <div class="care-pet-info">
+                            <img src="img/dog-avatar.jpg" alt="Max" class="pet-avatar-small">
+                            <div>
+                                <h4>Max</h4>
+                                <p>Paseo - 60 min</p>
+                            </div>
+                        </div>
+                        <div class="care-provider-info">
+                            <img src="img/caregiver-avatar.jpg" alt="Carlos" class="caregiver-avatar-small">
+                            <div>
+                                <h4>Carlos Ruiz</h4>
+                                <div class="care-time">
+                                    <i class="far fa-clock"></i> 17:00 - 18:00
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="care-card-footer">
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Modificar</button>
+                        <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="care-card">
+                    <div class="care-card-header">
+                        <div class="care-date upcoming">
+                            <span class="day">28</span>
+                            <span class="month">Jun</span>
+                        </div>
+                        <div class="care-status scheduled">
+                            <span>Programado</span>
+                        </div>
+                    </div>
+                    <div class="care-card-body">
+                        <div class="care-pet-info">
+                            <img src="img/cat-avatar.jpg" alt="Luna" class="pet-avatar-small">
+                            <div>
+                                <h4>Luna</h4>
+                                <p>Visita a domicilio - 30 min</p>
+                            </div>
+                        </div>
+                        <div class="care-provider-info">
+                            <img src="img/caregiver-avatar2.jpg" alt="Ana" class="caregiver-avatar-small">
+                            <div>
+                                <h4>Ana Martínez</h4>
+                                <div class="care-time">
+                                    <i class="far fa-clock"></i> 10:00 - 10:30
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="care-card-footer">
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Modificar</button>
+                        <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="add-pet-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Añadir Nueva Mascota</h3>
+                <button class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-pet-form">
+                    <div class="form-group">
+                        <label for="pet-name">Nombre de la mascota</label>
+                        <input type="text" id="pet-name" placeholder="Nombre de tu mascota" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-species">Especie</label>
+                        <select id="pet-species" required>
+                            <option value="">Selecciona una especie</option>
+                            <option value="perro">Perro</option>
+                            <option value="gato">Gato</option>
+                            <option value="ave">Ave</option>
+                            <option value="roedor">Roedor</option>
+                            <option value="reptil">Reptil</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-breed">Raza</label>
+                        <input type="text" id="pet-breed" placeholder="Raza de tu mascota">
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-birthdate">Fecha de nacimiento</label>
+                        <input type="date" id="pet-birthdate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Sexo</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="pet-gender" value="macho" checked>
+                                <span>Macho</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="pet-gender" value="hembra">
+                                <span>Hembra</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-color">Color</label>
+                        <input type="text" id="pet-color" placeholder="Color de tu mascota">
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-weight">Peso (kg)</label>
+                        <input type="number" id="pet-weight" step="0.1" placeholder="Peso en kilogramos">
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-microchip">Número de microchip (opcional)</label>
+                        <input type="text" id="pet-microchip" placeholder="Número de microchip">
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-photo">Foto de tu mascota</label>
+                        <div class="file-upload">
+                            <input type="file" id="pet-photo" accept="image/*">
+                            <label for="pet-photo" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Seleccionar imagen</span>
+                            </label>
+                            <div class="file-preview"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-notes">Notas adicionales</label>
+                        <textarea id="pet-notes" rows="3" placeholder="Información adicional sobre tu mascota"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline modal-cancel">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Mascota</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/mis-mascotas.js"></script>
+</body>
+</html>
